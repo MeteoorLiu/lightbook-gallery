@@ -8,7 +8,7 @@
   <meta name="description" content="前景右侧一台投币望远镜立在弧形铁栏旁，机身刻着“£ 100”，镜头却悄然偏离左侧海面，望向一片灰蓝留白；而被栏杆竖条切割的卡普里岩礁正静静浮在雾气里。吉里避开明信片式的浓烈海蓝，用克制灰调将“观景行为”本身拍成画中主角，让人想继续翻看他在假山、雾窗与海滩间的迂回漫游。" />
   <meta property="og:title" content="Luigi Ghirri · Viaggi. Photographs 1970–1991（1000 Words 11幅展选集） — 光册画廊漫步" />
   <meta property="og:description" content="前景右侧一台投币望远镜立在弧形铁栏旁，机身刻着“£ 100”，镜头却悄然偏离左侧海面，望向一片灰蓝留白；而被栏杆竖条切割的卡普里岩礁正静静浮在雾气里。吉里避开明信片式的浓烈海蓝，用克制灰调将“观景行为”本身拍成画中主角，让人想继续翻看他在假山、雾窗与海滩间的迂回漫游。" />
-  <meta property="og:image" content="https://1000wordsmag.com/wp-content/uploads/2024/11/08.-MASI-Lugano_Luigi-Ghirri.jpg" />
+  
   <style>
     :root {
       --wall: #0f1012;
@@ -95,7 +95,7 @@
       flex: 0 0 100%; width: 100%; height: 100%;
       scroll-snap-align: center; scroll-snap-stop: always;
       display: flex; align-items: center; justify-content: center;
-      padding: 20px 24px; position: relative;
+      padding: 20px 24px; position: relative; overflow: hidden;
       background: radial-gradient(ellipse 64% 48% at 50% 4%, rgba(226, 206, 168, 0.13), transparent 72%);
     }
 
@@ -142,34 +142,49 @@
 
     /* Artwork Wall Stop */
     .plate-stage {
-      width: 100%; max-width: 1220px; height: 100%;
+      width: 100%; max-width: 1220px; height: 100%; min-width: 0;
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
-      gap: 28px; align-items: center;
+      gap: 28px; align-items: center; overflow: hidden;
     }
     .frame-col {
-      height: 100%; min-height: 0;
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
       display: flex; align-items: center; justify-content: center;
     }
     .art-frame {
       position: relative;
-      background: var(--paper);
-      padding: clamp(12px, 2vw, 24px);
-      border: 1px solid var(--paper-edge);
-      box-shadow: var(--frame-shadow);
+      margin: 0;
+      background: linear-gradient(145deg, #212328 0%, #131417 100%);
+      padding: clamp(7px, 1vw, 12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--frame-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
       max-width: 100%; max-height: 100%;
-      display: flex; align-items: center; justify-content: center;
+      display: inline-flex; align-items: center; justify-content: center;
       cursor: zoom-in;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .art-frame:hover { transform: translateY(-2px); }
+    .art-mat {
+      background: var(--paper);
+      padding: clamp(14px, 2.2vw, 26px) clamp(14px, 2.2vw, 26px) clamp(18px, 2.8vw, 34px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      max-width: 100%; max-height: 100%;
+    }
     .art-bevel {
-      padding: 3px;
-      background: linear-gradient(135deg, #d7d0c2 0%, #ebe5d9 50%, #ffffff 100%);
+      /* Real 4-sided 45-degree mitered passe-partout bevel cut */
+      border-style: solid;
+      border-width: clamp(4px, 0.55vw, 6px);
+      border-top-color: #cbc2b1;
+      border-left-color: #d7cfc0;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(140, 130, 114, 0.22);
       display: flex; align-items: center; justify-content: center;
+      background: #141518;
       max-width: 100%; max-height: 100%;
     }
     .art-frame img {
-      display: block; max-width: min(76vw, 760px); max-height: calc(100dvh - 185px);
+      display: block; max-width: min(72vw, 720px); max-height: calc(100dvh - 210px);
       width: auto; height: auto; object-fit: contain; background: #191b1f;
     }
     .img-fallback {
@@ -179,6 +194,7 @@
 
     /* Museum Wall Placard */
     .placard {
+      width: 100%; min-width: 0;
       background: color-mix(in srgb, var(--plaster) 90%, transparent);
       border: 1px solid var(--border); border-left: 2px solid var(--gold);
       border-radius: 6px; padding: 18px 20px;
@@ -257,19 +273,71 @@
     }
     .contact-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    /* Fullscreen Loupe Lightbox */
+    /* Fullscreen Framed Museum Lightbox */
     .lightbox {
-      position: fixed; inset: 0; z-index: 80; background: rgba(8, 9, 11, 0.96);
-      display: none; align-items: center; justify-content: center; padding: 18px;
-      cursor: zoom-out;
+      position: fixed; inset: 0; z-index: 80;
+      background:
+        radial-gradient(ellipse 66% 52% at 50% 0%, rgba(226, 206, 168, 0.18), rgba(11, 12, 14, 0) 72%),
+        rgba(10, 11, 13, 0.97);
+      display: none; flex-direction: column;
     }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 96vw; max-height: 92dvh; object-fit: contain; }
-    .lightbox-hint {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      font-size: 12px; color: rgba(240, 236, 226, 0.72); background: rgba(0, 0, 0, 0.55);
-      padding: 6px 14px; border-radius: 999px;
+    .lightbox-top {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid rgba(240, 236, 226, 0.1);
+      color: #f0ece2;
     }
+    .lightbox-stage {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(14px, 3vw, 34px);
+      cursor: zoom-out;
+    }
+    .lb-frame {
+      background: linear-gradient(145deg, #24262c 0%, #121316 100%);
+      padding: clamp(9px, 1.2vw, 14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 34px 88px rgba(0, 0, 0, 0.8), 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lb-mat {
+      background: #f6f2e8;
+      padding: clamp(16px, 2.4vw, 28px) clamp(16px, 2.6vw, 30px) clamp(20px, 2.8vw, 32px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .lb-bevel {
+      border-style: solid;
+      border-width: clamp(5px, 0.7vw, 8px);
+      border-top-color: #c8beac;
+      border-left-color: #d6cebe;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(140, 130, 114, 0.25);
+      background: #141518;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-bevel img {
+      display: block;
+      max-width: min(80vw, 1060px);
+      max-height: calc(100dvh - 275px);
+      width: auto; height: auto; object-fit: contain;
+    }
+    .lb-plate-sig {
+      margin-top: clamp(10px, 1.5vw, 16px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: #6b655c; text-align: center;
+      max-width: 78vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox.frameless .lb-frame,
+    .lightbox.frameless .lb-mat,
+    .lightbox.frameless .lb-bevel {
+      background: transparent; padding: 0; border: 0; box-shadow: none;
+    }
+    .lightbox.frameless .lb-plate-sig { display: none; }
+    .lightbox.frameless .lb-bevel img { max-width: 96vw; max-height: calc(100dvh - 96px); }
 
     /* Mobile Responsive Stack */
     @media (max-width: 820px) {
@@ -278,17 +346,23 @@
       .chip-btn { padding: 5px 9px; font-size: 11.5px; }
       .bottombar { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
       .hint-text { display: none; }
-      .wall-stop { padding: 12px 14px; }
+      .wall-stop { padding: 12px 16px; }
       .intro-card { padding: 18px 16px; gap: 10px; }
       .intro-note { font-size: 14px; line-height: 1.75; }
       .plate-stage {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr) auto;
         gap: 12px;
       }
-      .art-frame { padding: 10px; }
-      .art-frame img { max-width: calc(100vw - 56px); max-height: calc(100dvh - 300px); }
-      .placard { padding: 12px 14px; max-height: 165px; gap: 6px; }
+      .art-frame { margin: 0; padding: 6px; max-width: 100%; }
+      .art-mat { padding: 10px 10px 14px; max-width: 100%; }
+      .art-bevel { border-width: 4px; max-width: 100%; }
+      .art-frame img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 340px); }
+      .lb-frame { padding: 7px; max-width: 100%; }
+      .lb-mat { padding: 12px 12px 16px; max-width: 100%; }
+      .lb-bevel { border-width: 5px; max-width: 100%; }
+      .lb-bevel img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 230px); }
+      .placard { padding: 12px 14px; max-height: 165px; gap: 6px; width: 100%; }
       .plate-title { font-size: 15px; }
       .plate-caption { font-size: 12.5px; line-height: 1.6; }
       .brand-sub { display: none; }
@@ -333,12 +407,27 @@
   </div>
 
   <div class="lightbox" id="lightbox">
-    <img id="lightbox-img" alt="" />
-    <div class="lightbox-hint">轻触任意处返回展墙</div>
+    <div class="lightbox-top">
+      <span id="lightbox-meta" style="font-family:var(--mono);font-size:12px;color:#cbb791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="chip-btn" id="btn-lb-frame" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">画廊装裱：开</button>
+        <button class="chip-btn" id="btn-lb-close" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">返回展墙</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lb-frame">
+        <div class="lb-mat">
+          <div class="lb-bevel">
+            <img id="lightbox-img" alt="" />
+          </div>
+          <div class="lb-plate-sig" id="lightbox-sig"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const DATA = {"date": "2026-12-03", "author": "Luigi Ghirri", "series_name": "Viaggi. Photographs 1970–1991（1000 Words 11幅展选集）", "topic": "彩色风景 / 观念摄影", "reason_zh": "前景右侧一台投币望远镜立在弧形铁栏旁，机身刻着“£ 100”，镜头却悄然偏离左侧海面，望向一片灰蓝留白；而被栏杆竖条切割的卡普里岩礁正静静浮在雾气里。吉里避开明信片式的浓烈海蓝，用克制灰调将“观景行为”本身拍成画中主角，让人想继续翻看他在假山、雾窗与海滩间的迂回漫游。", "series_description_zh": "意大利摄影师路易吉·吉里（Luigi Ghirri，1943–1992）曾任土地测量师十年，自 1970 年代起在黑白主导严肃摄影的时代坚持使用柯达克罗姆彩色胶片，并与摩德纳冲印师 Arrigo Ghi 调校出平缓、克制、远离炫目效果的色调。2024 年瑞士卢加诺艺术博物馆（MASI Lugano）举办大型回顾展《Viaggi. Photographs 1970–1991》（James Lingwood 策展，MACK 联合出版图录），从吉里遗产档案馆与帕尔马 CSAC 馆藏精选 140 幅早期原作，以“旅程既是对外出行，也是穿越图像的迂回行进”为线索串起里米尼、阿尔卑斯、摩德纳、凡尔赛、卡普里与阿尔勒等地。本组为独立摄影评论媒体《1000 Words》刊载的该展 11 幅公开选图。", "homepage": "https://fondazioneluigighirri.it/en", "series_url": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "evidence_url": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "series_count": 11, "featured_index": 7, "dimension_names": ["空间与构图关系", "色彩与媒介语言", "光线与明暗氛围"], "bundled_notice": false, "works": [{"index": 1, "title": "Rimini, 1977", "caption": "Luigi Ghirri, Rimini, 1977. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《里米尼》，1977年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/01.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/01.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1487, "height": 1000, "is_featured": false}, {"index": 2, "title": "Alpe de Siusi, 1979", "caption": "Luigi Ghirri, Alpe de Siusi, 1979. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《休斯山（Alpe de Siusi）》，1979年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/02.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/02.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1489, "height": 1000, "is_featured": false}, {"index": 3, "title": "Marina di Ravenna, 1986", "caption": "Luigi Ghirri, Marina di Ravenna, 1986. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《拉韦纳海滨》，1986年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/03.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/03.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1500, "height": 1000, "is_featured": false}, {"index": 4, "title": "Rifugio Grosté, 1983", "caption": "Luigi Ghirri, Rifugio Grosté, 1983. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《格罗斯泰山屋》，1983年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/04.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/04.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1600, "height": 986, "is_featured": false}, {"index": 5, "title": "Scandiano, presso la Rocca di Boiardo, 1985", "caption": "Luigi Ghirri, Scandiano, presso la Rocca di Boiardo, 1985. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《斯坎迪亚诺，博亚尔多城堡旁》，1985年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/05.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/05.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1280, "height": 1000, "is_featured": false}, {"index": 6, "title": "Modena, 1973", "caption": "Luigi Ghirri, Modena, 1973. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《摩德纳》，1973年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/06.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/06.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 736, "height": 1000, "is_featured": false}, {"index": 7, "title": "Versailles, 1985", "caption": "Luigi Ghirri, Versailles, 1985. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《凡尔赛》，1985年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/07.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/07.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1407, "height": 1000, "is_featured": false}, {"index": 8, "title": "Capri, 1981", "caption": "Luigi Ghirri, Capri, 1981. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《卡普里》，1981年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/08.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/08.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1460, "height": 1000, "is_featured": true}, {"index": 9, "title": "Marina di Ravenna, 1972", "caption": "Luigi Ghirri, Marina di Ravenna, 1972. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《拉韦纳海滨》，1972年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/09.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/09.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 722, "height": 1000, "is_featured": false}, {"index": 10, "title": "Arles, 1979", "caption": "Luigi Ghirri, Arles, 1979. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《阿尔勒》，1979年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/10.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/10.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1453, "height": 1000, "is_featured": false}, {"index": 11, "title": "Lago Maggiore, 1984", "caption": "Luigi Ghirri, Lago Maggiore, 1984. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《马焦雷湖》，1984年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/11.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "https://1000wordsmag.com/wp-content/uploads/2024/11/11.-MASI-Lugano_Luigi-Ghirri.jpg", "width": 1458, "height": 1000, "is_featured": false}]};
+    const DATA = {"date": "2026-12-03", "author": "Luigi Ghirri", "series_name": "Viaggi. Photographs 1970–1991（1000 Words 11幅展选集）", "topic": "彩色风景 / 观念摄影", "reason_zh": "前景右侧一台投币望远镜立在弧形铁栏旁，机身刻着“£ 100”，镜头却悄然偏离左侧海面，望向一片灰蓝留白；而被栏杆竖条切割的卡普里岩礁正静静浮在雾气里。吉里避开明信片式的浓烈海蓝，用克制灰调将“观景行为”本身拍成画中主角，让人想继续翻看他在假山、雾窗与海滩间的迂回漫游。", "series_description_zh": "意大利摄影师路易吉·吉里（Luigi Ghirri，1943–1992）曾任土地测量师十年，自 1970 年代起在黑白主导严肃摄影的时代坚持使用柯达克罗姆彩色胶片，并与摩德纳冲印师 Arrigo Ghi 调校出平缓、克制、远离炫目效果的色调。2024 年瑞士卢加诺艺术博物馆（MASI Lugano）举办大型回顾展《Viaggi. Photographs 1970–1991》（James Lingwood 策展，MACK 联合出版图录），从吉里遗产档案馆与帕尔马 CSAC 馆藏精选 140 幅早期原作，以“旅程既是对外出行，也是穿越图像的迂回行进”为线索串起里米尼、阿尔卑斯、摩德纳、凡尔赛、卡普里与阿尔勒等地。本组为独立摄影评论媒体《1000 Words》刊载的该展 11 幅公开选图。", "homepage": "https://fondazioneluigighirri.it/en", "series_url": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "evidence_url": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "series_count": 11, "featured_index": 7, "dimension_names": ["空间与构图关系", "色彩与媒介语言", "光线与明暗氛围"], "bundled_notice": true, "works": [{"index": 1, "title": "Rimini, 1977", "caption": "Luigi Ghirri, Rimini, 1977. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《里米尼》，1977年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/01.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/01.jpg", "width": 1487, "height": 1000, "is_featured": false}, {"index": 2, "title": "Alpe de Siusi, 1979", "caption": "Luigi Ghirri, Alpe de Siusi, 1979. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《休斯山（Alpe de Siusi）》，1979年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/02.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/02.jpg", "width": 1489, "height": 1000, "is_featured": false}, {"index": 3, "title": "Marina di Ravenna, 1986", "caption": "Luigi Ghirri, Marina di Ravenna, 1986. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《拉韦纳海滨》，1986年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/03.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/03.jpg", "width": 1500, "height": 1000, "is_featured": false}, {"index": 4, "title": "Rifugio Grosté, 1983", "caption": "Luigi Ghirri, Rifugio Grosté, 1983. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《格罗斯泰山屋》，1983年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/04.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/04.jpg", "width": 1600, "height": 986, "is_featured": false}, {"index": 5, "title": "Scandiano, presso la Rocca di Boiardo, 1985", "caption": "Luigi Ghirri, Scandiano, presso la Rocca di Boiardo, 1985. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《斯坎迪亚诺，博亚尔多城堡旁》，1985年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/05.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/05.jpg", "width": 1280, "height": 1000, "is_featured": false}, {"index": 6, "title": "Modena, 1973", "caption": "Luigi Ghirri, Modena, 1973. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《摩德纳》，1973年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/06.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/06.jpg", "width": 736, "height": 1000, "is_featured": false}, {"index": 7, "title": "Versailles, 1985", "caption": "Luigi Ghirri, Versailles, 1985. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《凡尔赛》，1985年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/07.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/07.jpg", "width": 1407, "height": 1000, "is_featured": false}, {"index": 8, "title": "Capri, 1981", "caption": "Luigi Ghirri, Capri, 1981. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《卡普里》，1981年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/08.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/08.jpg", "width": 1460, "height": 1000, "is_featured": true}, {"index": 9, "title": "Marina di Ravenna, 1972", "caption": "Luigi Ghirri, Marina di Ravenna, 1972. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《拉韦纳海滨》，1972年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/09.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/09.jpg", "width": 722, "height": 1000, "is_featured": false}, {"index": 10, "title": "Arles, 1979", "caption": "Luigi Ghirri, Arles, 1979. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《阿尔勒》，1979年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/10.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/10.jpg", "width": 1453, "height": 1000, "is_featured": false}, {"index": 11, "title": "Lago Maggiore, 1984", "caption": "Luigi Ghirri, Lago Maggiore, 1984. Courtesy Estate of Luigi Ghirri, MACK and MASI Lugano © Estate of Luigi Ghirri.", "caption_zh": "路易吉·吉里，《马焦雷湖》，1984年。", "source": "https://1000wordsmag.com/luigi-ghirri-viaggi/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2024/11/11.-MASI-Lugano_Luigi-Ghirri.jpg", "img_src": "./images/11.jpg", "width": 1458, "height": 1000, "is_featured": false}]};
     let showOriginal = false;
     let currentStop = 0;
     const totalStops = DATA.works.length + 2; // 0: intro, 1..N: works, N+1: colophon
@@ -382,13 +471,15 @@
           <section class="wall-stop" data-stop="${stopIdx}">
             <div class="plate-stage">
               <div class="frame-col">
-                <figure class="art-frame" data-zoom="${esc(w.img_src)}">
-                  <div class="art-bevel">
-                    <img loading="${idx <= DATA.featured_index + 2 ? 'eager' : 'lazy'}"
-                         src="${esc(w.img_src)}"
-                         alt="${esc(w.title)}"
-                         referrerpolicy="no-referrer"
-                         onerror="this.parentElement.innerHTML='<div class=img-fallback>原站图片暂无法直连加载<br><a href=\'${esc(w.source)}\' target=_blank rel=noopener>前往原站查看此作品 ↗</a></div>'" />
+                <figure class="art-frame" data-zoom="${esc(w.img_src)}" data-plate="PLATE ${String(w.index).padStart(2, '0')}" data-title="${esc(w.title)}">
+                  <div class="art-mat">
+                    <div class="art-bevel">
+                      <img loading="${idx <= DATA.featured_index + 2 ? 'eager' : 'lazy'}"
+                           src="${esc(w.img_src)}"
+                           alt="${esc(w.title)}"
+                           referrerpolicy="no-referrer"
+                           onerror="this.parentElement.innerHTML='<div class=img-fallback>原站图片暂无法直连加载<br><a href=\'${esc(w.source)}\' target=_blank rel=noopener>前往原站查看此作品 ↗</a></div>'" />
+                    </div>
                   </div>
                 </figure>
               </div>
@@ -437,6 +528,10 @@
           const img = fig.querySelector('img');
           if (!img) return;
           lightboxImg.src = img.currentSrc || img.src;
+          const plate = fig.dataset.plate || '';
+          const title = fig.dataset.title || '';
+          document.getElementById('lightbox-meta').textContent = `${plate} · ${DATA.author}`;
+          document.getElementById('lightbox-sig').textContent = `${plate}  —  ${title}`;
           lightbox.classList.add('open');
         });
       });
@@ -526,7 +621,13 @@
     document.getElementById('btn-close-drawer').addEventListener('click', () => {
       document.getElementById('contact-drawer').classList.remove('open');
     });
-    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('btn-lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('btn-lb-frame').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const frameless = lightbox.classList.toggle('frameless');
+      ev.currentTarget.textContent = frameless ? '画廊装裱：关' : '画廊装裱：开';
+    });
+    document.getElementById('lightbox-stage').addEventListener('click', () => lightbox.classList.remove('open'));
 
     renderWall();
   </script>
