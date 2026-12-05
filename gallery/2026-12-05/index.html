@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Deanna Dikeman · Leaving and Waving（作者官网91幅完整序列） — 光册画廊漫步</title>
+  <meta name="description" content="前景后视镜框出车内举机拍摄的戴克曼本人，镜框上方则是冬日斜阳下站在敞开车库前挥手的父母与亲人，让“离去”与“目送”在同一画面里彼此回望。红色外墙、斯巴鲁车尾与长梯留住质朴的居家日常；正如摄影编辑 Aline Smithson 在 Lenscratch 所评，二十七年的持续累积让寻" />
+  <meta property="og:title" content="Deanna Dikeman · Leaving and Waving（作者官网91幅完整序列） — 光册画廊漫步" />
+  <meta property="og:description" content="前景后视镜框出车内举机拍摄的戴克曼本人，镜框上方则是冬日斜阳下站在敞开车库前挥手的父母与亲人，让“离去”与“目送”在同一画面里彼此回望。红色外墙、斯巴鲁车尾与长梯留住质朴的居家日常；正如摄影编辑 Aline Smithson 在 Lenscratch 所评，二十七年的持续累积让寻" />
+  
+  <style>
+    :root {
+      --wall: #0f1012;
+      --plaster: #17191d;
+      --plinth: #1f2228;
+      --ink: #f0ece2;
+      --muted: #9a9b98;
+      --gold: #cbb791;
+      --gold-soft: rgba(203, 183, 145, 0.2);
+      --border: rgba(240, 236, 226, 0.11);
+      --paper: #f6f2e8;
+      --paper-edge: #dfd8ca;
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(226, 206, 168, 0.16), rgba(15, 16, 18, 0) 76%);
+      --frame-shadow: 0 28px 66px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    body.theme-white {
+      --wall: #f3f0ea;
+      --plaster: #faf8f4;
+      --plinth: #ebe6dc;
+      --ink: #1b1c1e;
+      --muted: #6c6a64;
+      --gold: #8c6f43;
+      --gold-soft: rgba(140, 111, 67, 0.14);
+      --border: rgba(27, 28, 30, 0.11);
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(255, 251, 240, 0.8), rgba(243, 240, 234, 0) 76%);
+      --frame-shadow: 0 22px 46px rgba(27, 28, 30, 0.16), 0 4px 12px rgba(27, 28, 30, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--wall); color: var(--ink); font-family: var(--sans);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .app {
+      display: flex; flex-direction: column; height: 100dvh; width: 100%; max-width: 100vw; overflow: hidden;
+      background-image: var(--spotlight);
+    }
+
+    /* Top Gallery Bar */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 86%, transparent);
+      backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .brand-title {
+      font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chip-btn {
+      background: var(--plinth); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .chip-btn:hover, .chip-btn.active { border-color: var(--gold); color: var(--gold); }
+
+    /* Continuous Horizontal Gallery Wall */
+    .wall-track {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: stretch;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .wall-track::-webkit-scrollbar { display: none; }
+
+    .wall-stop {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      scroll-snap-align: center; scroll-snap-stop: always;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 64% 48% at 50% 4%, rgba(226, 206, 168, 0.13), transparent 72%);
+    }
+
+    /* Entrance Curatorial Wall */
+    .intro-card {
+      max-width: 720px; width: 100%;
+      background: color-mix(in srgb, var(--plaster) 92%, transparent);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--frame-shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      max-height: 100%; overflow-y: auto;
+    }
+    .kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .intro-author {
+      font-family: var(--serif); font-size: clamp(26px, 5vw, 42px);
+      margin: 0; line-height: 1.2; font-weight: 600;
+    }
+    .intro-series {
+      font-family: var(--serif); font-size: clamp(16px, 2.6vw, 21px);
+      color: var(--muted); margin: 0;
+    }
+    .dim-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dim-pill {
+      font-size: 11.5px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--gold-soft); color: var(--gold); background: var(--gold-soft);
+    }
+    .intro-note {
+      font-size: 15px; line-height: 1.85; color: var(--ink);
+      border-left: 2px solid var(--gold); padding-left: 14px; margin: 4px 0;
+    }
+    .intro-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .primary-btn {
+      background: var(--gold); color: #141311; border: none;
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    body.theme-white .primary-btn { color: #fbfaf6; }
+
+    /* Artwork Wall Stop */
+    .plate-stage {
+      width: 100%; max-width: 1220px; height: 100%; min-width: 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+      gap: 28px; align-items: center; overflow: hidden;
+    }
+    .frame-col {
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-frame {
+      position: relative;
+      margin: 0;
+      background: linear-gradient(145deg, #212328 0%, #131417 100%);
+      padding: clamp(7px, 1vw, 12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--frame-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+      max-width: 100%; max-height: 100%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-frame:hover { transform: translateY(-2px); }
+    .art-mat {
+      background: var(--paper);
+      padding: clamp(14px, 2.2vw, 26px) clamp(14px, 2.2vw, 26px) clamp(18px, 2.8vw, 34px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-bevel {
+      /* Real 4-sided 45-degree mitered passe-partout bevel cut */
+      border-style: solid;
+      border-width: clamp(4px, 0.55vw, 6px);
+      border-top-color: #cbc2b1;
+      border-left-color: #d7cfc0;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(140, 130, 114, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      background: #141518;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-frame img {
+      display: block; max-width: min(72vw, 720px); max-height: calc(100dvh - 210px);
+      width: auto; height: auto; object-fit: contain; background: #191b1f;
+    }
+    .img-fallback {
+      padding: 32px 24px; text-align: center; color: #5b5850; font-size: 13px; line-height: 1.7;
+      min-width: 240px;
+    }
+
+    /* Museum Wall Placard */
+    .placard {
+      width: 100%; min-width: 0;
+      background: color-mix(in srgb, var(--plaster) 90%, transparent);
+      border: 1px solid var(--border); border-left: 2px solid var(--gold);
+      border-radius: 6px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: calc(100dvh - 160px); overflow-y: auto;
+    }
+    .plate-no { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+    .plate-title { font-family: var(--serif); font-size: 18px; line-height: 1.4; margin: 0; font-weight: 600; }
+    .plate-caption { font-size: 13.5px; line-height: 1.75; color: var(--muted); margin: 0; }
+    .plate-meta {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .featured-badge {
+      display: inline-block; font-size: 10.5px; color: var(--gold);
+      border: 1px solid var(--gold); padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+    }
+
+    /* Colophon End Wall */
+    .end-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .end-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--plinth); color: var(--ink);
+    }
+    .end-link:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .notice-box {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      padding: 10px 12px; border-radius: 6px; background: var(--plinth); border: 1px solid var(--border);
+    }
+
+    /* Bottom Gallery Progress & Controls */
+    .bottombar {
+      flex: 0 0 auto;
+      padding: 8px 18px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 90%, transparent);
+      display: flex; flex-direction: column; gap: 7px; z-index: 20;
+    }
+    .progress-rail {
+      width: 100%; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--gold);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bottom-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .nav-arrows { display: flex; gap: 8px; }
+
+    /* Contact Wall Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 60;
+      background: color-mix(in srgb, var(--wall) 95%, transparent);
+      backdrop-filter: blur(14px);
+      display: none; flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    }
+    .drawer.open { display: flex; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .contact-grid {
+      flex: 1; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
+      align-content: start;
+    }
+    .contact-item {
+      background: var(--plaster); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    }
+    .contact-item.active { border-color: var(--gold); }
+    .contact-thumb {
+      aspect-ratio: 4/3; background: var(--plinth); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .contact-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Fullscreen Framed Museum Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 80;
+      background:
+        radial-gradient(ellipse 66% 52% at 50% 0%, rgba(226, 206, 168, 0.18), rgba(11, 12, 14, 0) 72%),
+        rgba(10, 11, 13, 0.97);
+      display: none; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid rgba(240, 236, 226, 0.1);
+      color: #f0ece2;
+    }
+    .lightbox-stage {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(14px, 3vw, 34px);
+      cursor: zoom-out;
+    }
+    .lb-frame {
+      background: linear-gradient(145deg, #24262c 0%, #121316 100%);
+      padding: clamp(9px, 1.2vw, 14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 34px 88px rgba(0, 0, 0, 0.8), 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lb-mat {
+      background: #f6f2e8;
+      padding: clamp(16px, 2.4vw, 28px) clamp(16px, 2.6vw, 30px) clamp(20px, 2.8vw, 32px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .lb-bevel {
+      border-style: solid;
+      border-width: clamp(5px, 0.7vw, 8px);
+      border-top-color: #c8beac;
+      border-left-color: #d6cebe;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(140, 130, 114, 0.25);
+      background: #141518;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-bevel img {
+      display: block;
+      max-width: min(80vw, 1060px);
+      max-height: calc(100dvh - 275px);
+      width: auto; height: auto; object-fit: contain;
+    }
+    .lb-plate-sig {
+      margin-top: clamp(10px, 1.5vw, 16px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: #6b655c; text-align: center;
+      max-width: 78vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox.frameless .lb-frame,
+    .lightbox.frameless .lb-mat,
+    .lightbox.frameless .lb-bevel {
+      background: transparent; padding: 0; border: 0; box-shadow: none;
+    }
+    .lightbox.frameless .lb-plate-sig { display: none; }
+    .lightbox.frameless .lb-bevel img { max-width: 96vw; max-height: calc(100dvh - 96px); }
+
+    /* Mobile Responsive Stack */
+    @media (max-width: 820px) {
+      .topbar { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; gap: 6px; }
+      .brand-title { font-size: 14.5px; }
+      .chip-btn { padding: 5px 9px; font-size: 11.5px; }
+      .bottombar { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .hint-text { display: none; }
+      .wall-stop { padding: 12px 16px; }
+      .intro-card { padding: 18px 16px; gap: 10px; }
+      .intro-note { font-size: 14px; line-height: 1.75; }
+      .plate-stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+      .art-frame { margin: 0; padding: 6px; max-width: 100%; }
+      .art-mat { padding: 10px 10px 14px; max-width: 100%; }
+      .art-bevel { border-width: 4px; max-width: 100%; }
+      .art-frame img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 340px); }
+      .lb-frame { padding: 7px; max-width: 100%; }
+      .lb-mat { padding: 12px 12px 16px; max-width: 100%; }
+      .lb-bevel { border-width: 5px; max-width: 100%; }
+      .lb-bevel img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 230px); }
+      .placard { padding: 12px 14px; max-height: 165px; gap: 6px; width: 100%; }
+      .plate-title { font-size: 15px; }
+      .plate-caption { font-size: 12.5px; line-height: 1.6; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-col">
+        <div class="brand-title">光册 · Deanna Dikeman</div>
+        <div class="brand-sub">2026-12-05 · Leaving and Waving（作者官网91幅完整序列）</div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="btn-lang">原文</button>
+        <button class="chip-btn" id="btn-theme">白墙</button>
+        <button class="chip-btn" id="btn-contact">全景墙</button>
+      </div>
+    </header>
+
+    <main class="wall-track" id="wall-track" aria-label="画廊漫步展墙"></main>
+
+    <footer class="bottombar">
+      <div class="progress-rail"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="bottom-row">
+        <span id="status-label" style="font-family:var(--mono);">导览序幕</span>
+        <span class="hint-text">左右滑动或滚轮漫步展墙 · 点击画作细看</span>
+        <div class="nav-arrows">
+          <button class="chip-btn" id="btn-prev">← 上一步</button>
+          <button class="chip-btn" id="btn-next">下一步 →</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer" id="contact-drawer">
+    <div class="drawer-head">
+      <strong style="font-family:var(--serif);font-size:18px;">全景展墙 · Leaving and Waving（作者官网91幅完整序列）（91 幅）</strong>
+      <button class="chip-btn" id="btn-close-drawer">返回漫步</button>
+    </div>
+    <div class="contact-grid" id="contact-grid"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <span id="lightbox-meta" style="font-family:var(--mono);font-size:12px;color:#cbb791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="chip-btn" id="btn-lb-frame" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">画廊装裱：开</button>
+        <button class="chip-btn" id="btn-lb-close" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">返回展墙</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lb-frame">
+        <div class="lb-mat">
+          <div class="lb-bevel">
+            <img id="lightbox-img" alt="" />
+          </div>
+          <div class="lb-plate-sig" id="lightbox-sig"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"date": "2026-12-05", "author": "Deanna Dikeman", "series_name": "Leaving and Waving（作者官网91幅完整序列）", "topic": "家庭纪实 / 纵向时间序列", "reason_zh": "前景后视镜框出车内举机拍摄的戴克曼本人，镜框上方则是冬日斜阳下站在敞开车库前挥手的父母与亲人，让“离去”与“目送”在同一画面里彼此回望。红色外墙、斯巴鲁车尾与长梯留住质朴的居家日常；正如摄影编辑 Aline Smithson 在 Lenscratch 所评，二十七年的持续累积让寻常告别生出深沉的时间回响，引人顺着季节更迭继续翻阅。", "series_description_zh": "生于美国艾奥瓦州苏城（Sioux City）、现居堪萨斯城的摄影师迪安娜·戴克曼（Deanna Dikeman）自 1986 年起以长周期项目《Relative Moments》记录父母与亲属的日常。其中最具代表性的《Leaving and Waving》始于 1991 年 7 月：每次探望结束后她从车内举起相机，拍下站在车道或门前挥手道别的父母。这个起初为了缓解离别伤感的小动作延续了 27 年——历经四季更迭、车辆变换与父母衰老，直到 2009 年父亲离世后母亲独自站在车道挥手、2017 年母亲迁入养老院并在 10 月离世后留下一张空荡的车道。同名画册由 Chose Commune 于 2021 年出版并获法国第 67 届尼达尔摄影书奖（Prix Nadar 2021）。本组为摄影师官网按时间顺序完整公开的 91 幅系列作品（不含页面末端的 2018 年展览现场照）。", "homepage": "https://deannadikeman.com/", "series_url": "https://deannadikeman.com/leaving-and-waving", "evidence_url": "https://lenscratch.com/2021/05/deanna-dikeman-leaving-and-waving/", "series_count": 91, "featured_index": 27, "dimension_names": ["系列叙事与编排", "空间与构图关系", "人物与环境互文"], "bundled_notice": true, "works": [{"index": 1, "title": "Leaving and waving, 7/1991", "caption": "Leaving and waving, 7/1991", "caption_zh": "《离开与挥手》，1991年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/a9d47460-37ef-4f55-b39b-0fe4d7a7a367_rw_1200.jpg?h=39a75c026fd4a166daecef49fbc9776d", "img_src": "./images/01.jpg", "width": 1000, "height": 665, "is_featured": false}, {"index": 2, "title": "Leaving and waving, 6/1992", "caption": "Leaving and waving, 6/1992", "caption_zh": "《离开与挥手》，1992年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/6fe5149d-bf35-40f5-961b-019e769fe0af_rw_1200.jpg?h=22d49563256b3d186230a84b9dc2f37d", "img_src": "./images/02.jpg", "width": 736, "height": 1000, "is_featured": false}, {"index": 3, "title": "Leaving and waving, 7/1994", "caption": "Leaving and waving, 7/1994", "caption_zh": "《离开与挥手》，1994年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/d08087ec-b77f-4edc-a02c-e4e87ebbbef7_rw_1200.jpg?h=268f9a603493d81b2e9e734d0f97d898", "img_src": "./images/03.jpg", "width": 1000, "height": 751, "is_featured": false}, {"index": 4, "title": "Leaving, 11/1995", "caption": "Leaving, 11/1995", "caption_zh": "《离开》，1995年11月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/71501b3b-6522-4f2e-bb38-0e015a6de14d_rw_1200.jpg?h=3cdfa986e1825151c74b0bfd401c7f1b", "img_src": "./images/04.jpg", "width": 1000, "height": 734, "is_featured": false}, {"index": 5, "title": "Leaving, 12/1995", "caption": "Leaving, 12/1995", "caption_zh": "《离开》，1995年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/ccffc0bc-a072-475a-bb8b-bb2f2bc2e48a_rw_1200.jpg?h=79658114e3dc2d794dcdea666ca823c2", "img_src": "./images/05.jpg", "width": 745, "height": 1000, "is_featured": false}, {"index": 6, "title": "Leaving and waving, 5/1996", "caption": "Leaving and waving, 5/1996", "caption_zh": "《离开与挥手》，1996年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/86478a3e-c6d2-40d8-824c-860093bacc8a_rw_1200.jpg?h=d63d22fed2090d320f45aecf8ed560c8", "img_src": "./images/06.jpg", "width": 737, "height": 1000, "is_featured": false}, {"index": 7, "title": "Leaving and waving, 7/1996", "caption": "Leaving and waving, 7/1996", "caption_zh": "《离开与挥手》，1996年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/3deab751-a8bb-4f48-9e37-f0e08333a510_rw_1200.jpg?h=7a2e37e4d331451ef57c0e8cd2d0d874", "img_src": "./images/07.jpg", "width": 744, "height": 1000, "is_featured": false}, {"index": 8, "title": "Leaving and waving, 9/1996", "caption": "Leaving and waving, 9/1996", "caption_zh": "《离开与挥手》，1996年9月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/36c8e799-299e-42f2-8ca7-88cc6919d9c7_rw_1200.jpg?h=c4a10b4f44a533065c021888e1948df8", "img_src": "./images/08.jpg", "width": 795, "height": 1000, "is_featured": false}, {"index": 9, "title": "Leaving and waving, 12/1996", "caption": "Leaving and waving, 12/1996", "caption_zh": "《离开与挥手》，1996年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/2b0a7388-91d7-4450-babb-5f7f06f5951c_rw_1200.jpg?h=2abe9def44ebc42c98ad853bf9818465", "img_src": "./images/09.jpg", "width": 739, "height": 1000, "is_featured": false}, {"index": 10, "title": "Leaving and waving, 6/1997", "caption": "Leaving and waving, 6/1997", "caption_zh": "《离开与挥手》，1997年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/9f96d306-8fcf-467d-bd13-ea1d416bcb1f_rw_1200.jpg?h=3e302bde1aa84448a8d538bf34fdc8eb", "img_src": "./images/10.jpg", "width": 734, "height": 1000, "is_featured": false}, {"index": 11, "title": "Leaving and waving, 12/1997", "caption": "Leaving and waving, 12/1997", "caption_zh": "《离开与挥手》，1997年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/5dda5048-b568-4a0b-81ab-c65db1ac01f2_rw_1200.jpg?h=a8a3a747b4ecb8a4fa9a55e9bfb7b594", "img_src": "./images/11.jpg", "width": 742, "height": 1000, "is_featured": false}, {"index": 12, "title": "Leaving, 5/1998", "caption": "Leaving, 5/1998", "caption_zh": "《离开》，1998年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/1fc8b81e-44a3-4264-81f9-f3801e4b4ff8_rw_1200.jpg?h=0ad7e4f0962e059bffb4caa78580faaa", "img_src": "./images/12.jpg", "width": 752, "height": 1000, "is_featured": false}, {"index": 13, "title": "Leaving and waving, 9/1998", "caption": "Leaving and waving, 9/1998", "caption_zh": "《离开与挥手》，1998年9月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/11a53c0c-d724-45a8-878c-412427441b15_rw_1200.jpg?h=c7cfbe9a3306ddb5351a9e9babab94d0", "img_src": "./images/13.jpg", "width": 1000, "height": 744, "is_featured": false}, {"index": 14, "title": "Leaving and waving, 12/1998", "caption": "Leaving and waving, 12/1998", "caption_zh": "《离开与挥手》，1998年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/130d5989-943e-4876-8407-0c8571e1f52e_rw_1200.jpg?h=44fe9b0018af8dc65868117e332790dd", "img_src": "./images/14.jpg", "width": 1000, "height": 738, "is_featured": false}, {"index": 15, "title": "Leaving and waving, 5/1999", "caption": "Leaving and waving, 5/1999", "caption_zh": "《离开与挥手》，1999年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/d0b4ee90-f8b0-49fa-b0b5-f1db8ff1f84e_rw_1200.jpg?h=ec94bb70f761649a087f74c17665f2bc", "img_src": "./images/15.jpg", "width": 750, "height": 1000, "is_featured": false}, {"index": 16, "title": "Leaving and waving, 9/1999", "caption": "Leaving and waving, 9/1999", "caption_zh": "《离开与挥手》，1999年9月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/2fe3bd0e-4162-4393-9c8e-e596f5f38e31_rw_1200.jpg?h=9e020bafecef7e40fc983e97fbea57d7", "img_src": "./images/16.jpg", "width": 749, "height": 1000, "is_featured": false}, {"index": 17, "title": "Leaving and waving, 11/1999", "caption": "Leaving and waving, 11/1999", "caption_zh": "《离开与挥手》，1999年11月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/ab399553-6004-4259-8a08-5f889dfa7c13_rw_1200.jpg?h=1fdca3242036c424d303b302011374d9", "img_src": "./images/17.jpg", "width": 1000, "height": 746, "is_featured": false}, {"index": 18, "title": "Leaving, 12/1999", "caption": "Leaving, 12/1999", "caption_zh": "《离开》，1999年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/b28c00e2-75c6-45f6-b8ce-2eca824db0f1_rw_1200.jpg?h=6e08376e7927c0f428545583facd6da4", "img_src": "./images/18.jpg", "width": 1000, "height": 742, "is_featured": false}, {"index": 19, "title": "Leaving and waving, 4/2000", "caption": "Leaving and waving, 4/2000", "caption_zh": "《离开与挥手》，2000年4月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/2b5ae5a4-8cd2-4af3-9c4a-0a4da2aab7a7_rw_1200.jpg?h=3ad4e4545eabb02ad39b377ee60ca717", "img_src": "./images/19.jpg", "width": 753, "height": 1000, "is_featured": false}, {"index": 20, "title": "Leaving, 6/2000", "caption": "Leaving, 6/2000", "caption_zh": "《离开》，2000年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/29722e41-fd06-4769-a5a9-d188d249bfe9_rw_1200.jpg?h=3abd2d8624780d824412015fab1c2ca6", "img_src": "./images/20.jpg", "width": 738, "height": 1000, "is_featured": false}, {"index": 21, "title": "Leaving, 10/2000", "caption": "Leaving, 10/2000", "caption_zh": "《离开》，2000年10月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/7060bc56-448b-43b5-8e99-36986dea4aac_rw_1200.jpg?h=c81aa68a110f441356ec04e13c638c3d", "img_src": "./images/21.jpg", "width": 750, "height": 1000, "is_featured": false}, {"index": 22, "title": "Leaving and waving, 12/2000", "caption": "Leaving and waving, 12/2000", "caption_zh": "《离开与挥手》，2000年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/f6dfcbce-22cf-4978-be76-258d3ab4df56_rw_1200.jpg?h=663600bc5d31e9c1b2506ce5486a6daa", "img_src": "./images/22.jpg", "width": 1000, "height": 743, "is_featured": false}, {"index": 23, "title": "Leaving, 6/2001", "caption": "Leaving, 6/2001", "caption_zh": "《离开》，2001年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/58e707ac-2828-4ef0-812d-30babd8df9db_rw_1200.jpg?h=cd238e980c4ef979835054f70b964244", "img_src": "./images/23.jpg", "width": 736, "height": 1000, "is_featured": false}, {"index": 24, "title": "Leaving and waving, 7/2001", "caption": "Leaving and waving, 7/2001", "caption_zh": "《离开与挥手》，2001年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/9f172b90-78c5-4746-90f0-f3331c045758_rw_1200.jpg?h=7398185dfaec05a2dd156372bafb6c01", "img_src": "./images/24.jpg", "width": 1000, "height": 752, "is_featured": false}, {"index": 25, "title": "Leaving and waving, 12/2001", "caption": "Leaving and waving, 12/2001", "caption_zh": "《离开与挥手》，2001年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/88e1829b-a2e4-45fa-bce1-2a5784ca5f90_rw_1200.jpg?h=bb70f3d38060f0550e7f0f165db98319", "img_src": "./images/25.jpg", "width": 1000, "height": 742, "is_featured": false}, {"index": 26, "title": "Leaving and waving, 3/2002", "caption": "Leaving and waving, 3/2002", "caption_zh": "《离开与挥手》，2002年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/ec1463d6-6740-48c4-bc9f-afe60b542b0a_rw_1200.jpg?h=006ce2c16cf1224cc64d22b8fe7bbe7f", "img_src": "./images/26.jpg", "width": 745, "height": 1000, "is_featured": false}, {"index": 27, "title": "Leaving and waving, 7/2002", "caption": "Leaving and waving, 7/2002", "caption_zh": "《离开与挥手》，2002年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/5294e707-3d3c-46f0-ae64-6ca4f5646005_rw_1200.jpg?h=25b51e5619f7f749a12643997fb10a82", "img_src": "./images/27.jpg", "width": 762, "height": 1000, "is_featured": false}, {"index": 28, "title": "Leaving and waving, 12/2002", "caption": "Leaving and waving, 12/2002", "caption_zh": "《离开与挥手》，2002年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/50b8e49e-2398-420b-8a46-a18c2abaa6f2_rw_1200.jpg?h=445b9397eae146483a097c1c4323018e", "img_src": "./images/28.jpg", "width": 747, "height": 1000, "is_featured": true}, {"index": 29, "title": "Leaving and waving, 5/2003", "caption": "Leaving and waving, 5/2003", "caption_zh": "《离开与挥手》，2003年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/91c7dfd3-5f35-49b0-b63d-d9a202ee8bcd_rw_1200.jpg?h=a22d89bd6920462920528c49d313a1c2", "img_src": "./images/29.jpg", "width": 1000, "height": 746, "is_featured": false}, {"index": 30, "title": "Leaving and waving, 12/2003", "caption": "Leaving and waving, 12/2003", "caption_zh": "《离开与挥手》，2003年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/2d21c610-f5d0-4f2e-8308-9e2e0a4ff41d_rw_1200.jpg?h=7face9afaba52d525a872508672ac9a8", "img_src": "./images/30.jpg", "width": 773, "height": 1000, "is_featured": false}, {"index": 31, "title": "Leaving and waving, 3/2004", "caption": "Leaving and waving, 3/2004", "caption_zh": "《离开与挥手》，2004年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/d34e6c09-9fe9-4fc1-81f5-761894830ca7_rw_1200.jpg?h=aaa5231b2e2afd839da390db7d3e9277", "img_src": "./images/31.jpg", "width": 748, "height": 1000, "is_featured": false}, {"index": 32, "title": "Leaving, 4/2004", "caption": "Leaving, 4/2004", "caption_zh": "《离开》，2004年4月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/70843f2c-b9e0-414c-af42-b9bddaf79edb_rw_1200.jpg?h=fc51f84d981a4244178d814d4ab07a5b", "img_src": "./images/32.jpg", "width": 744, "height": 1000, "is_featured": false}, {"index": 33, "title": "Leaving and waving, 8/2004", "caption": "Leaving and waving, 8/2004", "caption_zh": "《离开与挥手》，2004年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/7c5d342e-2819-43ba-b3b3-d0935834d2e6_rw_1200.jpg?h=642689a3f952b8fccd0224559d6d82cb", "img_src": "./images/33.jpg", "width": 1000, "height": 743, "is_featured": false}, {"index": 34, "title": "Leaving and waving, 12/2004", "caption": "Leaving and waving, 12/2004", "caption_zh": "《离开与挥手》，2004年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/a8240a40-c4d0-4e44-b3e7-28ffdbed8311_rw_1200.jpg?h=40d6cf61996db219df9879c0bf71abc8", "img_src": "./images/34.jpg", "width": 753, "height": 1000, "is_featured": false}, {"index": 35, "title": "Leaving and waving, 3/2005", "caption": "Leaving and waving, 3/2005", "caption_zh": "《离开与挥手》，2005年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/ea1458dd-3cb3-41e2-8118-d6c32d48030e_rw_1200.jpg?h=c09d7f4f7626e7481b637c9bbd4a27ca", "img_src": "./images/35.jpg", "width": 740, "height": 1000, "is_featured": false}, {"index": 36, "title": "Leaving and waving, 6/2005", "caption": "Leaving and waving, 6/2005", "caption_zh": "《离开与挥手》，2005年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/6777fb49-be6c-49f7-97e8-eb2cbe2ffaed_rw_1200.jpg?h=a621b469ded6a0ed7f2e62be892caad5", "img_src": "./images/36.jpg", "width": 1000, "height": 766, "is_featured": false}, {"index": 37, "title": "Leaving and waving, 12/2005", "caption": "Leaving and waving, 12/2005", "caption_zh": "《离开与挥手》，2005年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/c9fccdd1-31e0-49d6-95fc-8f485e3091f7_rw_1200.jpg?h=ab5ef39380cf893b82b8b49f069b2162", "img_src": "./images/37.jpg", "width": 739, "height": 1000, "is_featured": false}, {"index": 38, "title": "Leaving and waving, 3/2006", "caption": "Leaving and waving, 3/2006", "caption_zh": "《离开与挥手》，2006年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/86cfbf34-2d5a-4646-8dc0-b78391c96bd1_rw_1200.jpg?h=19f3673dc5355e120f84e35c26c6f5b3", "img_src": "./images/38.jpg", "width": 742, "height": 1000, "is_featured": false}, {"index": 39, "title": "Leaving and waving, 6/2006", "caption": "Leaving and waving, 6/2006", "caption_zh": "《离开与挥手》，2006年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/d5c87e53-2c34-4097-a76b-f714dc637dbe_rw_1200.jpg?h=e5a2d0315d25171479dc4e6c849257ff", "img_src": "./images/39.jpg", "width": 759, "height": 1000, "is_featured": false}, {"index": 40, "title": "Leaving and waving, 8/2006", "caption": "Leaving and waving, 8/2006", "caption_zh": "《离开与挥手》，2006年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/6bf7ce92-0e6e-4eb1-965f-f898104e3320_rw_1200.jpg?h=774cb9aff22735d38cce7c7abda86b44", "img_src": "./images/40.jpg", "width": 1000, "height": 743, "is_featured": false}, {"index": 41, "title": "Leaving and waving, 12/2006", "caption": "Leaving and waving, 12/2006", "caption_zh": "《离开与挥手》，2006年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/413f0dc1-7f1f-41f2-b44b-24131b120ca9_rw_1200.jpg?h=6eda61fb6efbb5aff15097d4949b0d84", "img_src": "./images/41.jpg", "width": 1000, "height": 750, "is_featured": false}, {"index": 42, "title": "Leaving and waving, 3/2007", "caption": "Leaving and waving, 3/2007", "caption_zh": "《离开与挥手》，2007年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/c5f6a991-5f2c-44e2-9462-1b7c00849109_rw_1200.jpg?h=2342e2884caa10636df100c281600769", "img_src": "./images/42.jpg", "width": 1000, "height": 751, "is_featured": false}, {"index": 43, "title": "Leaving and waving, 6/2007", "caption": "Leaving and waving, 6/2007", "caption_zh": "《离开与挥手》，2007年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/0ea57277-d0e2-4fad-ad7c-da96b8173208_rw_1200.jpg?h=a5136353a261f988b06789cf0e744282", "img_src": "./images/43.jpg", "width": 746, "height": 1000, "is_featured": false}, {"index": 44, "title": "Leaving and waving, 8/2007", "caption": "Leaving and waving, 8/2007", "caption_zh": "《离开与挥手》，2007年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/5ed07922-da95-417e-a9a8-5455e3192396_rw_1200.jpg?h=76417fe2a32fa07354f99045b18b022c", "img_src": "./images/44.jpg", "width": 743, "height": 1000, "is_featured": false}, {"index": 45, "title": "Leaving and waving, 12/2007", "caption": "Leaving and waving, 12/2007", "caption_zh": "《离开与挥手》，2007年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/1167445f-850c-4af6-aa22-579ebfcf6502_rw_1200.jpg?h=4666204f53dee6b04c1988a2f027ce2d", "img_src": "./images/45.jpg", "width": 1000, "height": 748, "is_featured": false}, {"index": 46, "title": "Leaving and waving, 3/2008", "caption": "Leaving and waving, 3/2008", "caption_zh": "《离开与挥手》，2008年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/5e9cd523-b6e2-4727-8c1b-2d0af1529b89_rw_1200.jpg?h=5b64d70bf021eae2930c38e1056f54ca", "img_src": "./images/46.jpg", "width": 1000, "height": 665, "is_featured": false}, {"index": 47, "title": "Leaving and waving, 5/2008", "caption": "Leaving and waving, 5/2008", "caption_zh": "《离开与挥手》，2008年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/a0f8b7bc-937a-4079-8161-46f6326e285c_rw_1200.jpg?h=8aad11f4d2e14d92b4b8297aa558a77d", "img_src": "./images/47.jpg", "width": 1000, "height": 741, "is_featured": false}, {"index": 48, "title": "Leaving and waving, 8/2008", "caption": "Leaving and waving, 8/2008", "caption_zh": "《离开与挥手》，2008年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/bf0ebbaa-8bad-41b1-98ec-1d6492f16b8c_rw_1200.jpg?h=4a23a3c9c6c836bd318cfc84130a344b", "img_src": "./images/48.jpg", "width": 1000, "height": 742, "is_featured": false}, {"index": 49, "title": "Leaving, 12/2008", "caption": "Leaving, 12/2008", "caption_zh": "《离开》，2008年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/475eb59e-a4eb-4d04-aef2-5368b9c14e4c_rw_1200.jpg?h=def2b65a182ba70cdc727c8b621b67c8", "img_src": "./images/49.jpg", "width": 1000, "height": 745, "is_featured": false}, {"index": 50, "title": "Leaving and waving, 3/2009", "caption": "Leaving and waving, 3/2009", "caption_zh": "《离开与挥手》，2009年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/33cd8cd5-c9c0-4d05-bcc8-bc4771d9e75a_rw_1200.jpg?h=6d24ffc8f01f34772a463cd6c82e75af", "img_src": "./images/50.jpg", "width": 745, "height": 1000, "is_featured": false}, {"index": 51, "title": "Leaving and waving, 5/2009", "caption": "Leaving and waving, 5/2009", "caption_zh": "《离开与挥手》，2009年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/40abff7b-9021-465f-8681-8b66bbf2be28_rw_1200.jpg?h=c851c9c96d390540719cbc24c4fc153a", "img_src": "./images/51.jpg", "width": 733, "height": 1000, "is_featured": false}, {"index": 52, "title": "Leaving and waving, 7/2009", "caption": "Leaving and waving, 7/2009", "caption_zh": "《离开与挥手》，2009年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/99108b79-f0c8-45f7-b032-c734b474d852_rw_1200.jpg?h=14c8aabc750c6ae43977bc1b992f9561", "img_src": "./images/52.jpg", "width": 763, "height": 1000, "is_featured": false}, {"index": 53, "title": "Leaving and waving, 8/2009", "caption": "Leaving and waving, 8/2009", "caption_zh": "《离开与挥手》，2009年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/b05cdb4f-9e00-4f91-b030-9e1943aba5a5_rw_1200.jpg?h=5ce02c38c95c3e8b7be2a8dc36cce170", "img_src": "./images/53.jpg", "width": 770, "height": 1000, "is_featured": false}, {"index": 54, "title": "Leaving and waving, 9/2009", "caption": "Leaving and waving, 9/2009", "caption_zh": "《离开与挥手》，2009年9月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/34e6cb35-1f0c-401e-aad6-f4c94a72b7a3_rw_1200.jpg?h=9ec11678faf08da3547918eb9a31570c", "img_src": "./images/54.jpg", "width": 759, "height": 1000, "is_featured": false}, {"index": 55, "title": "Leaving and waving, 12/2009", "caption": "Leaving and waving, 12/2009", "caption_zh": "《离开与挥手》，2009年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/717b4db4-210a-42a6-aa9d-ce26094fdd53_rw_1200.jpg?h=a8c3488f7af77f3cdabf5a38a5ddb25e", "img_src": "./images/55.jpg", "width": 1000, "height": 756, "is_featured": false}, {"index": 56, "title": "Leaving and waving, 6/2010", "caption": "Leaving and waving, 6/2010", "caption_zh": "《离开与挥手》，2010年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/7f446984-4379-4afe-a552-fdc181092e94_rw_1200.jpg?h=68d0961e613ffd960bf14c8194410885", "img_src": "./images/56.jpg", "width": 767, "height": 1000, "is_featured": false}, {"index": 57, "title": "Leaving and waving, 8/2010", "caption": "Leaving and waving, 8/2010", "caption_zh": "《离开与挥手》，2010年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/2ca4af4c-32cf-4108-bbf0-517370e4aca8_rw_1200.jpg?h=a8af62bdf501e421958f33c4d917b9fb", "img_src": "./images/57.jpg", "width": 1000, "height": 762, "is_featured": false}, {"index": 58, "title": "Leaving and waving, 12/2010", "caption": "Leaving and waving, 12/2010", "caption_zh": "《离开与挥手》，2010年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/d3ad2d66-8c36-45a2-bc42-aa1d0f9b2dc6_rw_1200.jpg?h=958deb61efdfdadf8e9a4b0b63c05fb2", "img_src": "./images/58.jpg", "width": 1000, "height": 745, "is_featured": false}, {"index": 59, "title": "Leaving and waving, 6/2011", "caption": "Leaving and waving, 6/2011", "caption_zh": "《离开与挥手》，2011年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/84160fb5-b459-4ea8-828d-7e5ca81b5272_rw_1200.jpg?h=c2cfd99906839ab9ca77e0287849cc53", "img_src": "./images/59.jpg", "width": 765, "height": 1000, "is_featured": false}, {"index": 60, "title": "Leaving and waving, 8/2011", "caption": "Leaving and waving, 8/2011", "caption_zh": "《离开与挥手》，2011年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/3ef426bd-59ec-47cc-9067-bcd74c1a0435_rw_1200.jpg?h=f8a61ad0028748466bf7c266af0fa8df", "img_src": "./images/60.jpg", "width": 1000, "height": 750, "is_featured": false}, {"index": 61, "title": "Leaving and waving, 12/2011", "caption": "Leaving and waving, 12/2011", "caption_zh": "《离开与挥手》，2011年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/2727ec0f-22ac-4e22-b9d6-cb87c3c32a96_rw_1200.jpg?h=4916b2d22dc4a1fa66f5663c1dc7ddda", "img_src": "./images/61.jpg", "width": 1000, "height": 759, "is_featured": false}, {"index": 62, "title": "Leaving and waving, 3/2012", "caption": "Leaving and waving, 3/2012", "caption_zh": "《离开与挥手》，2012年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/80c92779-1c4f-4170-a243-253a7493b9a3_rw_1200.jpg?h=a2407369370ed17f693749ef88da1a7b", "img_src": "./images/62.jpg", "width": 764, "height": 1000, "is_featured": false}, {"index": 63, "title": "Leaving, 6/2012", "caption": "Leaving, 6/2012", "caption_zh": "《离开》，2012年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/928fcee9-e6a8-4aeb-a45d-7a33c88aa77a_rw_1200.jpg?h=5ef6949bab039ce54f5db14ae46fbc51", "img_src": "./images/63.jpg", "width": 1000, "height": 665, "is_featured": false}, {"index": 64, "title": "Leaving and waving, 8/2012", "caption": "Leaving and waving, 8/2012", "caption_zh": "《离开与挥手》，2012年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/309f21db-d3ab-4250-918a-2fb8ed83ed58_rw_1200.jpg?h=25f8501126fc339044327edde4234c36", "img_src": "./images/64.jpg", "width": 1000, "height": 665, "is_featured": false}, {"index": 65, "title": "Leaving and waving, 12/2012", "caption": "Leaving and waving, 12/2012", "caption_zh": "《离开与挥手》，2012年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/61cd474b-d137-4164-bd62-3d09bda03921_rw_1200.jpg?h=96e6d424457074c9cc5b61de6e175fd8", "img_src": "./images/65.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 66, "title": "Leaving, 3/2013", "caption": "Leaving, 3/2013", "caption_zh": "《离开》，2013年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/d1babf3c-3fdc-44d5-a81e-d8dd77401603_rw_1200.jpg?h=cabd64d7dc9e1edefa280431567f7c4c", "img_src": "./images/66.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 67, "title": "Leaving and waving, 6/2013", "caption": "Leaving and waving, 6/2013", "caption_zh": "《离开与挥手》，2013年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/2411bb5d-e8f5-4fee-bc0a-d99a48c11431_rw_1200.jpg?h=e4c57569676bc1cef793ae079690965a", "img_src": "./images/67.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 68, "title": "Leaving and waving, 8/2013", "caption": "Leaving and waving, 8/2013", "caption_zh": "《离开与挥手》，2013年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/34e68aed-95c4-4722-9cf1-bca0d9cf55bd_rw_1200.jpg?h=71cc6526e8c7e7ebab879c6c283792ae", "img_src": "./images/68.jpg", "width": 668, "height": 1000, "is_featured": false}, {"index": 69, "title": "Leaving and waving, 10/2013", "caption": "Leaving and waving, 10/2013", "caption_zh": "《离开与挥手》，2013年10月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/16a9985a-09b3-46db-8373-9b2b3a472909_rw_1200.jpg?h=95997d1a17b3e4216f0f58eb0e9d455c", "img_src": "./images/69.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 70, "title": "Leaving and waving, 12/2013", "caption": "Leaving and waving, 12/2013", "caption_zh": "《离开与挥手》，2013年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/5145ba3f-8abf-43fb-82e2-59eed36414a5_rw_1200.jpg?h=6a74c2e542ee6790676317a268d1a275", "img_src": "./images/70.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 71, "title": "Leaving and waving, 3/2014", "caption": "Leaving and waving, 3/2014", "caption_zh": "《离开与挥手》，2014年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/fcbb82d6-6bf1-484e-8751-4825a5e46394_rw_1200.jpg?h=a33f60284d8c5fa02b439381818b9495", "img_src": "./images/71.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 72, "title": "Leaving and waving,7/2014", "caption": "Leaving and waving,7/2014", "caption_zh": "《离开与挥手》，2014年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/4125f92b-d69e-471c-9c1b-cafb72dea51e_rw_1200.jpg?h=756cf0433a35c7a7f4292e2e2fdb8cf9", "img_src": "./images/72.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 73, "title": "Leaving and waving, 8/2014", "caption": "Leaving and waving, 8/2014", "caption_zh": "《离开与挥手》，2014年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/c60972ca-cdc5-4547-864d-8c52d6c194c7_rw_1200.jpg?h=ac297d4946253ab0dc1fd2c1065b3722", "img_src": "./images/73.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 74, "title": "Leaving and waving, 11/2014", "caption": "Leaving and waving, 11/2014", "caption_zh": "《离开与挥手》，2014年11月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/590f164b-9b91-4baa-8506-133ba93b5a1a_rw_1200.jpg?h=7d9f7430eed9783cb055a29f1ac3f76d", "img_src": "./images/74.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 75, "title": "Leaving and waving, 12/2014", "caption": "Leaving and waving, 12/2014", "caption_zh": "《离开与挥手》，2014年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/8cfe8795-f6c9-4753-958a-dae92c31d28e_rw_1200.jpg?h=36a324b82cdbf73a7fccc975b0846c2b", "img_src": "./images/75.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 76, "title": "Leaving and waving, 6/2015", "caption": "Leaving and waving, 6/2015", "caption_zh": "《离开与挥手》，2015年6月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/ddd842c2-b265-40d0-b42d-bce26fca356a_rw_1200.jpg?h=986b0a29a0be164c36852b8e9f50f8ed", "img_src": "./images/76.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 77, "title": "Leaving, 8/2015", "caption": "Leaving, 8/2015", "caption_zh": "《离开》，2015年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/16135a63-5e35-47a1-8425-2e4751de5694_rw_1200.jpg?h=9a7f32618470a4bf3cd7b7bd575848f9", "img_src": "./images/77.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 78, "title": "Leaving, 11/2015", "caption": "Leaving, 11/2015", "caption_zh": "《离开》，2015年11月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/5c4049ce-df89-4e7f-aaf1-6833538c8c68_rw_1200.jpg?h=9f008b9f2e54a93334b7b530432919eb", "img_src": "./images/78.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 79, "title": "Leaving, 12/2015", "caption": "Leaving, 12/2015", "caption_zh": "《离开》，2015年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/39356a56-5ce4-454d-934f-7df01ef7ca28_rw_1200.jpg?h=84c5456726595418a838fe70d524c9c9", "img_src": "./images/79.jpg", "width": 668, "height": 1000, "is_featured": false}, {"index": 80, "title": "Leaving and waving, 4/2016", "caption": "Leaving and waving, 4/2016", "caption_zh": "《离开与挥手》，2016年4月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/7ba8e0ce-bb34-4208-a82a-8f9421865191_rw_1200.jpg?h=e272ef95adf320f2d7a4da6666db65fd", "img_src": "./images/80.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 81, "title": "Leaving and waving, 5/2016", "caption": "Leaving and waving, 5/2016", "caption_zh": "《离开与挥手》，2016年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/1d2f88d3-6c32-4392-b61a-1c936f0658df_rw_1200.jpg?h=8c7f2b1cab39b83d49b854b13b791329", "img_src": "./images/81.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 82, "title": "Leaving and waving, 8/2016", "caption": "Leaving and waving, 8/2016", "caption_zh": "《离开与挥手》，2016年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/96a600f4-68c8-4a64-bf7f-42634a7563b4_rw_1200.jpg?h=55414eaadff92d9cc242189811177a86", "img_src": "./images/82.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 83, "title": "Leaving and waving, 11/2016", "caption": "Leaving and waving, 11/2016", "caption_zh": "《离开与挥手》，2016年11月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/bb76b670-488b-4453-a124-de029b3548c6_rw_1200.jpg?h=f8e15c00ba9ed395105c6d2ae681597b", "img_src": "./images/83.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 84, "title": "Leaving and waving, 12/2016", "caption": "Leaving and waving, 12/2016", "caption_zh": "《离开与挥手》，2016年12月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/7acdda64-e262-46ab-a204-c5a09e189d92_rw_1200.jpg?h=829a3fcbba878d2f9565e105f29ca491", "img_src": "./images/84.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 85, "title": "Leaving and waving, 3/2017", "caption": "Leaving and waving, 3/2017", "caption_zh": "《离开与挥手》，2017年3月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/9f35f2d8-7442-4ad6-8c4a-20e17d9a4aa4_rw_1200.jpg?h=8b2d7445f31ec04bd6f412baa0fb370f", "img_src": "./images/85.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 86, "title": "Leaving, 4/2017", "caption": "Leaving, 4/2017", "caption_zh": "《离开》，2017年4月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/561e2c75-3404-4a0d-b47e-ccbecb813a05_rw_1200.jpg?h=f4d918344dcaab45915b28f0d976e0b0", "img_src": "./images/86.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 87, "title": "Leaving, 5/2017", "caption": "Leaving, 5/2017", "caption_zh": "《离开》，2017年5月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/39e6964c-66c5-4a35-a7aa-6b852945c784_rw_1200.jpg?h=f95ede8704a731ff5874a78e3681320e", "img_src": "./images/87.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 88, "title": "Leaving, 7/2017", "caption": "Leaving, 7/2017", "caption_zh": "《离开》，2017年7月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/9de18e47-4493-41e0-ad98-c920b6932d4f_rw_1200.jpg?h=d42b28514ff2e12390607abbe913fa89", "img_src": "./images/88.jpg", "width": 1000, "height": 668, "is_featured": false}, {"index": 89, "title": "Leaving and waving, 8/2017", "caption": "Leaving and waving, 8/2017", "caption_zh": "《离开与挥手》，2017年8月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/1d2101a5-5150-4511-a3e5-0b0302268650_rw_1200.jpg?h=70256169936feeea3c40ac50418d5f0d", "img_src": "./images/89.jpg", "width": 667, "height": 1000, "is_featured": false}, {"index": 90, "title": "Leaving and waving, 10/2017", "caption": "Leaving and waving, 10/2017", "caption_zh": "《离开与挥手》，2017年10月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/0ad77bd5-4834-43a3-96b1-afc0d0d706db_rw_1200.jpg?h=b2d3b72c928f2143b14a09db7a4f6ce9", "img_src": "./images/90.jpg", "width": 1000, "height": 667, "is_featured": false}, {"index": 91, "title": "Leaving, 10/2017", "caption": "Leaving, 10/2017", "caption_zh": "《离开》，2017年10月", "source": "https://deannadikeman.com/leaving-and-waving", "remote_url": "https://cdn.myportfolio.com/9828c7e25cead114de6b6a9cd6d85aae/3eea523c-c728-4b33-a4a8-fb60b72f8272_rw_1200.jpg?h=41c58e8bf0e15257eb875a241e57ee45", "img_src": "./images/91.jpg", "width": 1000, "height": 667, "is_featured": false}]};
+    let showOriginal = false;
+    let currentStop = 0;
+    const totalStops = DATA.works.length + 2; // 0: intro, 1..N: works, N+1: colophon
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const track = document.getElementById('wall-track');
+    const progressFill = document.getElementById('progress-fill');
+    const statusLabel = document.getElementById('status-label');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function renderWall() {
+      const stops = [];
+      // 0. Curatorial Intro Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="0">
+          <article class="intro-card">
+            <div class="kicker">LIGHTBOOK GALLERY WALK · ${esc(DATA.date)} · ${esc(DATA.topic)}</div>
+            <h1 class="intro-author">${esc(DATA.author)}</h1>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            ${DATA.dimension_names.length ? `<div class="dim-row">${DATA.dimension_names.map((d) => `<span class="dim-pill">${esc(d)}</span>`).join('')}</div>` : ''}
+            <div class="intro-note">${esc(DATA.reason_zh)}</div>
+            ${DATA.series_description_zh ? `<p style="font-size:13.5px;color:var(--muted);line-height:1.7;margin:0;">${esc(DATA.series_description_zh)}</p>` : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">本展厅共收录 ${DATA.series_count} 幅作品 · 原画幅装裱</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary-btn" id="btn-enter-featured">直达今日推荐（第 ${DATA.featured_index + 1} 幅）→</button>
+                <button class="chip-btn" id="btn-enter-first">从第 1 幅漫步</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      `);
+
+      // 1..N. Artwork Plates
+      DATA.works.forEach((w, idx) => {
+        const stopIdx = idx + 1;
+        const cap = showOriginal ? (w.caption || w.caption_zh || '') : (w.caption_zh || w.caption || '');
+        const dimTxt = (w.width && w.height) ? `${w.width} × ${w.height}` : '';
+        stops.push(`
+          <section class="wall-stop" data-stop="${stopIdx}">
+            <div class="plate-stage">
+              <div class="frame-col">
+                <figure class="art-frame" data-zoom="${esc(w.img_src)}" data-plate="PLATE ${String(w.index).padStart(2, '0')}" data-title="${esc(w.title)}">
+                  <div class="art-mat">
+                    <div class="art-bevel">
+                      <img loading="${idx <= DATA.featured_index + 2 ? 'eager' : 'lazy'}"
+                           src="${esc(w.img_src)}"
+                           alt="${esc(w.title)}"
+                           referrerpolicy="no-referrer"
+                           onerror="this.parentElement.innerHTML='<div class=img-fallback>原站图片暂无法直连加载<br><a href=\'${esc(w.source)}\' target=_blank rel=noopener>前往原站查看此作品 ↗</a></div>'" />
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <aside class="placard">
+                <div class="plate-no">PLATE ${String(w.index).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}${w.is_featured ? '<span class="featured-badge">今日推荐</span>' : ''}</div>
+                <h2 class="plate-title">${esc(w.title)}</h2>
+                ${cap ? `<p class="plate-caption" data-plate-cap="${idx}">${esc(cap)}</p>` : `<p class="plate-caption">原站未附单张图注</p>`}
+                <div class="plate-meta">
+                  ${dimTxt ? `<span>${esc(dimTxt)}</span>` : ''}
+                  <a href="${esc(w.source)}" target="_blank" rel="noopener noreferrer">原站出处 ↗</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+        `);
+      });
+
+      // N+1. Colophon End Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="${totalStops - 1}">
+          <article class="intro-card">
+            <div class="kicker">EXHIBITION COLOPHON · 展览尾声</div>
+            <h2 class="intro-author" style="font-size:clamp(22px,4vw,32px);">${esc(DATA.author)}</h2>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            <p style="font-size:14px;line-height:1.8;color:var(--muted);margin:0;">感谢漫步本次展厅。所有摄影作品版权均归原作者及相关机构所有，欢迎前往原始出处继续探索摄影师更多系列。</p>
+            <div class="end-links">
+              <a class="end-link" href="${esc(DATA.series_url)}" target="_blank" rel="noopener noreferrer">系列原网页 ↗</a>
+              <a class="end-link" href="${esc(DATA.homepage)}" target="_blank" rel="noopener noreferrer">摄影师主页 ↗</a>
+              <a class="end-link" href="${esc(DATA.evidence_url)}" target="_blank" rel="noopener noreferrer">独立专业评价出处 ↗</a>
+            </div>
+            ${DATA.bundled_notice ? '<div class="notice-box">本页面包含压缩展示副本以便好友顺畅欣赏，仅供私下学习交流，请勿二次传播或用于商业用途。</div>' : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">CURATED WITH 光册 · LIGHTBOOK 2.0</span>
+              <button class="chip-btn" id="btn-back-start">回到导览序幕</button>
+            </div>
+          </article>
+        </section>
+      `);
+
+      track.innerHTML = stops.join('');
+      document.getElementById('btn-enter-featured')?.addEventListener('click', () => goStop(DATA.featured_index + 1));
+      document.getElementById('btn-enter-first')?.addEventListener('click', () => goStop(1));
+      document.getElementById('btn-back-start')?.addEventListener('click', () => goStop(0));
+      track.querySelectorAll('.art-frame').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const img = fig.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          const plate = fig.dataset.plate || '';
+          const title = fig.dataset.title || '';
+          document.getElementById('lightbox-meta').textContent = `${plate} · ${DATA.author}`;
+          document.getElementById('lightbox-sig').textContent = `${plate}  —  ${title}`;
+          lightbox.classList.add('open');
+        });
+      });
+      renderContactGrid();
+      updateStatus(0);
+    }
+
+    function renderContactGrid() {
+      const grid = document.getElementById('contact-grid');
+      grid.innerHTML = DATA.works.map((w, idx) => `
+        <div class="contact-item ${currentStop === idx + 1 ? 'active' : ''}" data-go="${idx + 1}">
+          <div class="contact-thumb"><img loading="lazy" src="${esc(w.img_src)}" alt="" referrerpolicy="no-referrer" /></div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--gold);">PLATE ${String(w.index).padStart(2, '0')}${w.is_featured ? ' ★' : ''}</div>
+          <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(w.title)}</div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.contact-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.getElementById('contact-drawer').classList.remove('open');
+          goStop(Number(el.dataset.go));
+        });
+      });
+    }
+
+    function goStop(idx) {
+      const clamped = Math.max(0, Math.min(totalStops - 1, idx));
+      const target = track.querySelector(`[data-stop="${clamped}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      updateStatus(clamped);
+    }
+
+    function updateStatus(idx) {
+      currentStop = idx;
+      const pct = totalStops > 1 ? (idx / (totalStops - 1)) * 100 : 0;
+      progressFill.style.width = pct.toFixed(1) + '%';
+      if (idx === 0) statusLabel.textContent = '导览序幕';
+      else if (idx === totalStops - 1) statusLabel.textContent = '展览尾声';
+      else statusLabel.textContent = `PLATE ${String(idx).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}`;
+      document.querySelectorAll('.contact-item').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.go) === idx);
+      });
+    }
+
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        updateStatus(Math.max(0, Math.min(totalStops - 1, idx)));
+      }, 60);
+    }, { passive: true });
+
+    // Desktop mouse wheel -> smooth horizontal gallery walk
+    track.addEventListener('wheel', (ev) => {
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        track.scrollBy({ left: ev.deltaY * 1.6, behavior: 'auto' });
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (ev) => {
+      if (lightbox.classList.contains('open')) {
+        if (ev.key === 'Escape') lightbox.classList.remove('open');
+        return;
+      }
+      if (ev.key === 'ArrowRight') goStop(currentStop + 1);
+      else if (ev.key === 'ArrowLeft') goStop(currentStop - 1);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => goStop(currentStop - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goStop(currentStop + 1));
+    document.getElementById('btn-theme').addEventListener('click', (ev) => {
+      const isWhite = document.body.classList.toggle('theme-white');
+      ev.currentTarget.textContent = isWhite ? '暗房' : '白墙';
+    });
+    document.getElementById('btn-lang').addEventListener('click', (ev) => {
+      showOriginal = !showOriginal;
+      ev.currentTarget.textContent = showOriginal ? '中文' : '原文';
+      DATA.works.forEach((w, idx) => {
+        const p = document.querySelector(`[data-plate-cap="${idx}"]`);
+        if (p) p.textContent = showOriginal ? (w.caption || w.caption_zh || '原站未附单张图注') : (w.caption_zh || w.caption || '原站未附单张图注');
+      });
+    });
+    document.getElementById('btn-contact').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.add('open');
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.remove('open');
+    });
+    document.getElementById('btn-lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('btn-lb-frame').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const frameless = lightbox.classList.toggle('frameless');
+      ev.currentTarget.textContent = frameless ? '画廊装裱：关' : '画廊装裱：开';
+    });
+    document.getElementById('lightbox-stage').addEventListener('click', () => lightbox.classList.remove('open'));
+
+    renderWall();
+  </script>
+</body>
+</html>
