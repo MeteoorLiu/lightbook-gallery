@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Dafna Talmor · Constructed Landscapes（1000 Words 13幅选集） — 光册画廊漫步</title>
+  <meta name="description" content="外围黑边与淡灰片基如手工裁切出的取景窗，框住左侧触及切口的枯枝、远方灰蓝山丘与覆雪荒田。田野被两条横向黑隙切分，地平线与右下角因底片叠压透出刺眼亮白与橙红切缘。第一眼是冷清的冬日乡野，细看才觉察拼贴留下的裂缝与失序，将“自然风景”还原为可被剪裁重组的暗房物质。Jörg Colbe" />
+  <meta property="og:title" content="Dafna Talmor · Constructed Landscapes（1000 Words 13幅选集） — 光册画廊漫步" />
+  <meta property="og:description" content="外围黑边与淡灰片基如手工裁切出的取景窗，框住左侧触及切口的枯枝、远方灰蓝山丘与覆雪荒田。田野被两条横向黑隙切分，地平线与右下角因底片叠压透出刺眼亮白与橙红切缘。第一眼是冷清的冬日乡野，细看才觉察拼贴留下的裂缝与失序，将“自然风景”还原为可被剪裁重组的暗房物质。Jörg Colbe" />
+  
+  <style>
+    :root {
+      --wall: #0f1012;
+      --plaster: #17191d;
+      --plinth: #1f2228;
+      --ink: #f0ece2;
+      --muted: #9a9b98;
+      --gold: #cbb791;
+      --gold-soft: rgba(203, 183, 145, 0.2);
+      --border: rgba(240, 236, 226, 0.11);
+      --paper: #f6f2e8;
+      --paper-edge: #dfd8ca;
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(226, 206, 168, 0.16), rgba(15, 16, 18, 0) 76%);
+      --frame-shadow: 0 28px 66px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    body.theme-white {
+      --wall: #f3f0ea;
+      --plaster: #faf8f4;
+      --plinth: #ebe6dc;
+      --ink: #1b1c1e;
+      --muted: #6c6a64;
+      --gold: #8c6f43;
+      --gold-soft: rgba(140, 111, 67, 0.14);
+      --border: rgba(27, 28, 30, 0.11);
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(255, 251, 240, 0.8), rgba(243, 240, 234, 0) 76%);
+      --frame-shadow: 0 22px 46px rgba(27, 28, 30, 0.16), 0 4px 12px rgba(27, 28, 30, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--wall); color: var(--ink); font-family: var(--sans);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .app {
+      display: flex; flex-direction: column; height: 100dvh; width: 100%; max-width: 100vw; overflow: hidden;
+      background-image: var(--spotlight);
+    }
+
+    /* Top Gallery Bar */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 86%, transparent);
+      backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .brand-title {
+      font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chip-btn {
+      background: var(--plinth); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .chip-btn:hover, .chip-btn.active { border-color: var(--gold); color: var(--gold); }
+
+    /* Continuous Horizontal Gallery Wall */
+    .wall-track {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: stretch;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .wall-track::-webkit-scrollbar { display: none; }
+
+    .wall-stop {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      scroll-snap-align: center; scroll-snap-stop: always;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 64% 48% at 50% 4%, rgba(226, 206, 168, 0.13), transparent 72%);
+    }
+
+    /* Entrance Curatorial Wall */
+    .intro-card {
+      max-width: 720px; width: 100%;
+      background: color-mix(in srgb, var(--plaster) 92%, transparent);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--frame-shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      max-height: 100%; overflow-y: auto;
+    }
+    .kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .intro-author {
+      font-family: var(--serif); font-size: clamp(26px, 5vw, 42px);
+      margin: 0; line-height: 1.2; font-weight: 600;
+    }
+    .intro-series {
+      font-family: var(--serif); font-size: clamp(16px, 2.6vw, 21px);
+      color: var(--muted); margin: 0;
+    }
+    .dim-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dim-pill {
+      font-size: 11.5px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--gold-soft); color: var(--gold); background: var(--gold-soft);
+    }
+    .intro-note {
+      font-size: 15px; line-height: 1.85; color: var(--ink);
+      border-left: 2px solid var(--gold); padding-left: 14px; margin: 4px 0;
+    }
+    .intro-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .primary-btn {
+      background: var(--gold); color: #141311; border: none;
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    body.theme-white .primary-btn { color: #fbfaf6; }
+
+    /* Artwork Wall Stop */
+    .plate-stage {
+      width: 100%; max-width: 1220px; height: 100%; min-width: 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+      gap: 28px; align-items: center; overflow: hidden;
+    }
+    .frame-col {
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-frame {
+      position: relative;
+      margin: 0;
+      background: linear-gradient(145deg, #212328 0%, #131417 100%);
+      padding: clamp(7px, 1vw, 12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--frame-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+      max-width: 100%; max-height: 100%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-frame:hover { transform: translateY(-2px); }
+    .art-mat {
+      background: var(--paper);
+      padding: clamp(14px, 2.2vw, 26px) clamp(14px, 2.2vw, 26px) clamp(18px, 2.8vw, 34px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-bevel {
+      /* Real 4-sided 45-degree mitered passe-partout bevel cut */
+      border-style: solid;
+      border-width: clamp(4px, 0.55vw, 6px);
+      border-top-color: #cbc2b1;
+      border-left-color: #d7cfc0;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(140, 130, 114, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      background: #141518;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-frame img {
+      display: block; max-width: min(72vw, 720px); max-height: calc(100dvh - 210px);
+      width: auto; height: auto; object-fit: contain; background: #191b1f;
+    }
+    .img-fallback {
+      padding: 32px 24px; text-align: center; color: #5b5850; font-size: 13px; line-height: 1.7;
+      min-width: 240px;
+    }
+
+    /* Museum Wall Placard */
+    .placard {
+      width: 100%; min-width: 0;
+      background: color-mix(in srgb, var(--plaster) 90%, transparent);
+      border: 1px solid var(--border); border-left: 2px solid var(--gold);
+      border-radius: 6px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: calc(100dvh - 160px); overflow-y: auto;
+    }
+    .plate-no { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+    .plate-title { font-family: var(--serif); font-size: 18px; line-height: 1.4; margin: 0; font-weight: 600; }
+    .plate-caption { font-size: 13.5px; line-height: 1.75; color: var(--muted); margin: 0; }
+    .plate-meta {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .featured-badge {
+      display: inline-block; font-size: 10.5px; color: var(--gold);
+      border: 1px solid var(--gold); padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+    }
+
+    /* Colophon End Wall */
+    .end-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .end-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--plinth); color: var(--ink);
+    }
+    .end-link:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .notice-box {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      padding: 10px 12px; border-radius: 6px; background: var(--plinth); border: 1px solid var(--border);
+    }
+
+    /* Bottom Gallery Progress & Controls */
+    .bottombar {
+      flex: 0 0 auto;
+      padding: 8px 18px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 90%, transparent);
+      display: flex; flex-direction: column; gap: 7px; z-index: 20;
+    }
+    .progress-rail {
+      width: 100%; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--gold);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bottom-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .nav-arrows { display: flex; gap: 8px; }
+
+    /* Contact Wall Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 60;
+      background: color-mix(in srgb, var(--wall) 95%, transparent);
+      backdrop-filter: blur(14px);
+      display: none; flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    }
+    .drawer.open { display: flex; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .contact-grid {
+      flex: 1; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
+      align-content: start;
+    }
+    .contact-item {
+      background: var(--plaster); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    }
+    .contact-item.active { border-color: var(--gold); }
+    .contact-thumb {
+      aspect-ratio: 4/3; background: var(--plinth); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .contact-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Fullscreen Framed Museum Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 80;
+      background:
+        radial-gradient(ellipse 66% 52% at 50% 0%, rgba(226, 206, 168, 0.18), rgba(11, 12, 14, 0) 72%),
+        rgba(10, 11, 13, 0.97);
+      display: none; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid rgba(240, 236, 226, 0.1);
+      color: #f0ece2;
+    }
+    .lightbox-stage {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(14px, 3vw, 34px);
+      cursor: zoom-out;
+    }
+    .lb-frame {
+      background: linear-gradient(145deg, #24262c 0%, #121316 100%);
+      padding: clamp(9px, 1.2vw, 14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 34px 88px rgba(0, 0, 0, 0.8), 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lb-mat {
+      background: #f6f2e8;
+      padding: clamp(16px, 2.4vw, 28px) clamp(16px, 2.6vw, 30px) clamp(20px, 2.8vw, 32px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .lb-bevel {
+      border-style: solid;
+      border-width: clamp(5px, 0.7vw, 8px);
+      border-top-color: #c8beac;
+      border-left-color: #d6cebe;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(140, 130, 114, 0.25);
+      background: #141518;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-bevel img {
+      display: block;
+      max-width: min(80vw, 1060px);
+      max-height: calc(100dvh - 275px);
+      width: auto; height: auto; object-fit: contain;
+    }
+    .lb-plate-sig {
+      margin-top: clamp(10px, 1.5vw, 16px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: #6b655c; text-align: center;
+      max-width: 78vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox.frameless .lb-frame,
+    .lightbox.frameless .lb-mat,
+    .lightbox.frameless .lb-bevel {
+      background: transparent; padding: 0; border: 0; box-shadow: none;
+    }
+    .lightbox.frameless .lb-plate-sig { display: none; }
+    .lightbox.frameless .lb-bevel img { max-width: 96vw; max-height: calc(100dvh - 96px); }
+
+    /* Mobile Responsive Stack */
+    @media (max-width: 820px) {
+      .topbar { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; gap: 6px; }
+      .brand-title { font-size: 14.5px; }
+      .chip-btn { padding: 5px 9px; font-size: 11.5px; }
+      .bottombar { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .hint-text { display: none; }
+      .wall-stop { padding: 12px 16px; }
+      .intro-card { padding: 18px 16px; gap: 10px; }
+      .intro-note { font-size: 14px; line-height: 1.75; }
+      .plate-stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+      .art-frame { margin: 0; padding: 6px; max-width: 100%; }
+      .art-mat { padding: 10px 10px 14px; max-width: 100%; }
+      .art-bevel { border-width: 4px; max-width: 100%; }
+      .art-frame img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 340px); }
+      .lb-frame { padding: 7px; max-width: 100%; }
+      .lb-mat { padding: 12px 12px 16px; max-width: 100%; }
+      .lb-bevel { border-width: 5px; max-width: 100%; }
+      .lb-bevel img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 230px); }
+      .placard { padding: 12px 14px; max-height: 165px; gap: 6px; width: 100%; }
+      .plate-title { font-size: 15px; }
+      .plate-caption { font-size: 12.5px; line-height: 1.6; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-col">
+        <div class="brand-title">光册 · Dafna Talmor</div>
+        <div class="brand-sub">2026-12-07 · Constructed Landscapes（1000 Words 13幅选集）</div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="btn-lang">原文</button>
+        <button class="chip-btn" id="btn-theme">白墙</button>
+        <button class="chip-btn" id="btn-contact">全景墙</button>
+      </div>
+    </header>
+
+    <main class="wall-track" id="wall-track" aria-label="画廊漫步展墙"></main>
+
+    <footer class="bottombar">
+      <div class="progress-rail"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="bottom-row">
+        <span id="status-label" style="font-family:var(--mono);">导览序幕</span>
+        <span class="hint-text">左右滑动或滚轮漫步展墙 · 点击画作细看</span>
+        <div class="nav-arrows">
+          <button class="chip-btn" id="btn-prev">← 上一步</button>
+          <button class="chip-btn" id="btn-next">下一步 →</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer" id="contact-drawer">
+    <div class="drawer-head">
+      <strong style="font-family:var(--serif);font-size:18px;">全景展墙 · Constructed Landscapes（1000 Words 13幅选集）（13 幅）</strong>
+      <button class="chip-btn" id="btn-close-drawer">返回漫步</button>
+    </div>
+    <div class="contact-grid" id="contact-grid"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <span id="lightbox-meta" style="font-family:var(--mono);font-size:12px;color:#cbb791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="chip-btn" id="btn-lb-frame" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">画廊装裱：开</button>
+        <button class="chip-btn" id="btn-lb-close" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">返回展墙</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lb-frame">
+        <div class="lb-mat">
+          <div class="lb-bevel">
+            <img id="lightbox-img" alt="" />
+          </div>
+          <div class="lb-plate-sig" id="lightbox-sig"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"date": "2026-12-07", "author": "Dafna Talmor", "series_name": "Constructed Landscapes（1000 Words 13幅选集）", "topic": "观念风景 / 暗房底片拼贴", "reason_zh": "外围黑边与淡灰片基如手工裁切出的取景窗，框住左侧触及切口的枯枝、远方灰蓝山丘与覆雪荒田。田野被两条横向黑隙切分，地平线与右下角因底片叠压透出刺眼亮白与橙红切缘。第一眼是冷清的冬日乡野，细看才觉察拼贴留下的裂缝与失序，将“自然风景”还原为可被剪裁重组的暗房物质。Jörg Colberg 曾评价该系列难得地让手工过程与观念真正重合。", "series_description_zh": "【作者简介】Dafna Talmor 是常驻英国伦敦的艺术家与讲师，创作实践涵盖摄影、雕塑、空间干预与跨界合作。据其官网介绍，她于 2008 年与艺术家 Lucy Levene 在伦敦 SPACE Studios 共同创办并持续运营共享暗房，现于伦敦大学金史密斯学院及伦敦艺术大学坎伯韦尔艺术学院任教。其作品被英国国民信托（National Trust）、维多利亚与阿尔伯特博物馆（V&A）、德意志银行和 Hiscox 等公共与私人机构收藏；同名专著于 2020 年由 Fw:Books 出版（2025 年出版续集《Addendum》），2022 年获英国皇家摄影学会荣誉会士。\n\n【拍摄与创作背景】《Constructed Landscapes》始于 2009 年并持续至今（官网分卷为 Volume I: 2009–2014、Volume II: 2014–2020、Volume III: 2021–present；本组为 1000 Words 2018 年刊载的 13 幅选集）。Talmor 在官网自述中提到，这些底片起初并无任何观念预设：她此前多年只在室内拍摄（《Obstructed Views》），对户外风景抱有“摄影广场恐惧症（photographic agoraphobia）”，但出于对“家”的反复关注，每次旅行仍会下意识拍下风景，试图“带走”一块土地。冲印后她对这些单张底片十分失望，成卷底片在盒中尘封多年，直到她决定把来自不同个人重要地点的中画幅彩色底片手工裁切、拼接后再进行 C-type 暗房放印，赋予这批闲置底片新的结构与功能。\n\n【创作意图与理念】Talmor 在官网自述中引用米歇尔·福柯《另类空间》（1967）关于“镜中虚拟空间”的论述，指出作品旨在通过融合不同地域，把原本承载私人记忆与特定地域指向的“场所（place）”，转化为抹除个体主观指涉、兼具真实感与虚构性的普遍“空间（space）”。在技法与观念层面，她有意回应画意摄影多底片叠印传统与“模拟 vs 数字”之争：相比数字修图可随时撤销并保留母本，手术刀切除底片具有不可逆性；刀口重叠处漏光泛色，单层或留空处放印成黑色污痕——既是遮蔽也是敞开，宛如河流或地质裂隙，并在概念上暗指对土地与自然的破坏。她特意使用彩色负片（尤其是混用柯达与富士等不同胶片），使暗房放印无法调出所谓“准确”的校色滤镜，被迫接受“不准确”的色偏。", "homepage": "https://www.dafnatalmor.co.uk/", "series_url": "https://1000wordsmag.com/dafna-talmor/", "evidence_url": "https://cphmag.com/photograph-landscape/", "series_count": 13, "featured_index": 5, "dimension_names": ["色彩与媒介语言", "系列叙事与编排", "空间与构图关系"], "bundled_notice": true, "works": [{"index": 1, "title": "Constructed Landscapes 01（原页画廊未注图注，文件编码 Untitled-NE-040404-1）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/1_DTalmor_Untitled-NE-040404-1.jpg", "img_src": "./images/01.jpg", "width": 1000, "height": 1360, "is_featured": false}, {"index": 2, "title": "Constructed Landscapes 02（原页画廊未注图注，文件编码 Untitled-NE-04040404-1）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/2_DTalmor_Untitled-NE-04040404-1.jpg", "img_src": "./images/02.jpg", "width": 1000, "height": 1390, "is_featured": false}, {"index": 3, "title": "Constructed Landscapes 03（原页画廊未注图注，文件编码 Untitled-JE-12121212-2）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/3_DTalmor_Untitled-JE-12121212-2.jpg", "img_src": "./images/03.jpg", "width": 1395, "height": 1000, "is_featured": false}, {"index": 4, "title": "Constructed Landscapes 04（原页画廊未注图注，文件编码 Untitled-CO-161616-2）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/4_DTalmor_Untitled-CO-161616-2.jpg", "img_src": "./images/04.jpg", "width": 1194, "height": 1000, "is_featured": false}, {"index": 5, "title": "Constructed Landscapes 05（原页画廊未注图注，文件编码 Untitled-CA-15151515-1）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/5_DTalmor_Untitled-CA-15151515-1.jpg", "img_src": "./images/05.jpg", "width": 1000, "height": 1969, "is_featured": false}, {"index": 6, "title": "Constructed Landscapes 06（原页画廊未注图注，文件编码 Untitled-HA-1212-1）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/6_DTalmor_Untitled-HA-1212-1.jpg", "img_src": "./images/06.jpg", "width": 1444, "height": 1000, "is_featured": true}, {"index": 7, "title": "Untitled (LO-TH-181818181818-1)", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/7_DTalmor_Untitled-LO%E2%80%93TH-181818181818-1.jpg", "img_src": "./images/07.jpg", "width": 1000, "height": 1171, "is_featured": false}, {"index": 8, "title": "Constructed Landscapes 08（原页画廊未注图注，文件编码 Untitled-LO-TH-181818-1）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/8_DTalmor_Untitled-LO-TH-181818-1.jpg", "img_src": "./images/08.jpg", "width": 1000, "height": 1562, "is_featured": false}, {"index": 9, "title": "Constructed Landscapes 09（原页画廊未注图注，文件编码 Untitled-LO-TH-181818181818181818-1）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/9_DTalmor_Untitled-LO-TH-181818181818181818-1.jpg", "img_src": "./images/09.jpg", "width": 1000, "height": 1114, "is_featured": false}, {"index": 10, "title": "Untitled (EA-131313-4)", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/10_DTalmor_Untitled-EA-131313-4.jpg", "img_src": "./images/10.jpg", "width": 1000, "height": 1317, "is_featured": false}, {"index": 11, "title": "Untitled (BR-1414-1)", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/11_DTalmor_Untitled-BR-1414-1.jpg", "img_src": "./images/11.jpg", "width": 1000, "height": 1317, "is_featured": false}, {"index": 12, "title": "Constructed Landscapes 12（原页画廊未注图注，文件编码 Untitled-CA-15151515-2）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/12_DTalmor_Untitled-CA-15151515-2.jpg", "img_src": "./images/12.jpg", "width": 1003, "height": 1000, "is_featured": false}, {"index": 13, "title": "Constructed Landscapes 13（原页画廊未注图注，文件编码 Untitled-HAV-1111-1）", "caption": "", "caption_zh": "", "source": "https://1000wordsmag.com/dafna-talmor/", "remote_url": "https://1000wordsmag.com/wp-content/uploads/2018/09/13_DTalmor_Untitled-HAV-1111-1.jpg", "img_src": "./images/13.jpg", "width": 1000, "height": 1715, "is_featured": false}]};
+    let showOriginal = false;
+    let currentStop = 0;
+    const totalStops = DATA.works.length + 2; // 0: intro, 1..N: works, N+1: colophon
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const track = document.getElementById('wall-track');
+    const progressFill = document.getElementById('progress-fill');
+    const statusLabel = document.getElementById('status-label');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function renderWall() {
+      const stops = [];
+      // 0. Curatorial Intro Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="0">
+          <article class="intro-card">
+            <div class="kicker">LIGHTBOOK GALLERY WALK · ${esc(DATA.date)} · ${esc(DATA.topic)}</div>
+            <h1 class="intro-author">${esc(DATA.author)}</h1>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            ${DATA.dimension_names.length ? `<div class="dim-row">${DATA.dimension_names.map((d) => `<span class="dim-pill">${esc(d)}</span>`).join('')}</div>` : ''}
+            <div class="intro-note">${esc(DATA.reason_zh)}</div>
+            ${DATA.series_description_zh ? `<p style="font-size:13.5px;color:var(--muted);line-height:1.7;margin:0;">${esc(DATA.series_description_zh)}</p>` : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">本展厅共收录 ${DATA.series_count} 幅作品 · 原画幅装裱</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary-btn" id="btn-enter-featured">直达今日推荐（第 ${DATA.featured_index + 1} 幅）→</button>
+                <button class="chip-btn" id="btn-enter-first">从第 1 幅漫步</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      `);
+
+      // 1..N. Artwork Plates
+      DATA.works.forEach((w, idx) => {
+        const stopIdx = idx + 1;
+        const cap = showOriginal ? (w.caption || w.caption_zh || '') : (w.caption_zh || w.caption || '');
+        const dimTxt = (w.width && w.height) ? `${w.width} × ${w.height}` : '';
+        stops.push(`
+          <section class="wall-stop" data-stop="${stopIdx}">
+            <div class="plate-stage">
+              <div class="frame-col">
+                <figure class="art-frame" data-zoom="${esc(w.img_src)}" data-plate="PLATE ${String(w.index).padStart(2, '0')}" data-title="${esc(w.title)}">
+                  <div class="art-mat">
+                    <div class="art-bevel">
+                      <img loading="${idx <= DATA.featured_index + 2 ? 'eager' : 'lazy'}"
+                           src="${esc(w.img_src)}"
+                           alt="${esc(w.title)}"
+                           referrerpolicy="no-referrer"
+                           onerror="this.parentElement.innerHTML='<div class=img-fallback>原站图片暂无法直连加载<br><a href=\'${esc(w.source)}\' target=_blank rel=noopener>前往原站查看此作品 ↗</a></div>'" />
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <aside class="placard">
+                <div class="plate-no">PLATE ${String(w.index).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}${w.is_featured ? '<span class="featured-badge">今日推荐</span>' : ''}</div>
+                <h2 class="plate-title">${esc(w.title)}</h2>
+                ${cap ? `<p class="plate-caption" data-plate-cap="${idx}">${esc(cap)}</p>` : `<p class="plate-caption">原站未附单张图注</p>`}
+                <div class="plate-meta">
+                  ${dimTxt ? `<span>${esc(dimTxt)}</span>` : ''}
+                  <a href="${esc(w.source)}" target="_blank" rel="noopener noreferrer">原站出处 ↗</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+        `);
+      });
+
+      // N+1. Colophon End Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="${totalStops - 1}">
+          <article class="intro-card">
+            <div class="kicker">EXHIBITION COLOPHON · 展览尾声</div>
+            <h2 class="intro-author" style="font-size:clamp(22px,4vw,32px);">${esc(DATA.author)}</h2>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            <p style="font-size:14px;line-height:1.8;color:var(--muted);margin:0;">感谢漫步本次展厅。所有摄影作品版权均归原作者及相关机构所有，欢迎前往原始出处继续探索摄影师更多系列。</p>
+            <div class="end-links">
+              <a class="end-link" href="${esc(DATA.series_url)}" target="_blank" rel="noopener noreferrer">系列原网页 ↗</a>
+              <a class="end-link" href="${esc(DATA.homepage)}" target="_blank" rel="noopener noreferrer">摄影师主页 ↗</a>
+              <a class="end-link" href="${esc(DATA.evidence_url)}" target="_blank" rel="noopener noreferrer">独立专业评价出处 ↗</a>
+            </div>
+            ${DATA.bundled_notice ? '<div class="notice-box">本页面包含压缩展示副本以便好友顺畅欣赏，仅供私下学习交流，请勿二次传播或用于商业用途。</div>' : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">CURATED WITH 光册 · LIGHTBOOK 2.0</span>
+              <button class="chip-btn" id="btn-back-start">回到导览序幕</button>
+            </div>
+          </article>
+        </section>
+      `);
+
+      track.innerHTML = stops.join('');
+      document.getElementById('btn-enter-featured')?.addEventListener('click', () => goStop(DATA.featured_index + 1));
+      document.getElementById('btn-enter-first')?.addEventListener('click', () => goStop(1));
+      document.getElementById('btn-back-start')?.addEventListener('click', () => goStop(0));
+      track.querySelectorAll('.art-frame').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const img = fig.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          const plate = fig.dataset.plate || '';
+          const title = fig.dataset.title || '';
+          document.getElementById('lightbox-meta').textContent = `${plate} · ${DATA.author}`;
+          document.getElementById('lightbox-sig').textContent = `${plate}  —  ${title}`;
+          lightbox.classList.add('open');
+        });
+      });
+      renderContactGrid();
+      updateStatus(0);
+    }
+
+    function renderContactGrid() {
+      const grid = document.getElementById('contact-grid');
+      grid.innerHTML = DATA.works.map((w, idx) => `
+        <div class="contact-item ${currentStop === idx + 1 ? 'active' : ''}" data-go="${idx + 1}">
+          <div class="contact-thumb"><img loading="lazy" src="${esc(w.img_src)}" alt="" referrerpolicy="no-referrer" /></div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--gold);">PLATE ${String(w.index).padStart(2, '0')}${w.is_featured ? ' ★' : ''}</div>
+          <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(w.title)}</div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.contact-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.getElementById('contact-drawer').classList.remove('open');
+          goStop(Number(el.dataset.go));
+        });
+      });
+    }
+
+    function goStop(idx) {
+      const clamped = Math.max(0, Math.min(totalStops - 1, idx));
+      const target = track.querySelector(`[data-stop="${clamped}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      updateStatus(clamped);
+    }
+
+    function updateStatus(idx) {
+      currentStop = idx;
+      const pct = totalStops > 1 ? (idx / (totalStops - 1)) * 100 : 0;
+      progressFill.style.width = pct.toFixed(1) + '%';
+      if (idx === 0) statusLabel.textContent = '导览序幕';
+      else if (idx === totalStops - 1) statusLabel.textContent = '展览尾声';
+      else statusLabel.textContent = `PLATE ${String(idx).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}`;
+      document.querySelectorAll('.contact-item').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.go) === idx);
+      });
+    }
+
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        updateStatus(Math.max(0, Math.min(totalStops - 1, idx)));
+      }, 60);
+    }, { passive: true });
+
+    // Desktop mouse wheel -> smooth horizontal gallery walk
+    track.addEventListener('wheel', (ev) => {
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        track.scrollBy({ left: ev.deltaY * 1.6, behavior: 'auto' });
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (ev) => {
+      if (lightbox.classList.contains('open')) {
+        if (ev.key === 'Escape') lightbox.classList.remove('open');
+        return;
+      }
+      if (ev.key === 'ArrowRight') goStop(currentStop + 1);
+      else if (ev.key === 'ArrowLeft') goStop(currentStop - 1);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => goStop(currentStop - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goStop(currentStop + 1));
+    document.getElementById('btn-theme').addEventListener('click', (ev) => {
+      const isWhite = document.body.classList.toggle('theme-white');
+      ev.currentTarget.textContent = isWhite ? '暗房' : '白墙';
+    });
+    document.getElementById('btn-lang').addEventListener('click', (ev) => {
+      showOriginal = !showOriginal;
+      ev.currentTarget.textContent = showOriginal ? '中文' : '原文';
+      DATA.works.forEach((w, idx) => {
+        const p = document.querySelector(`[data-plate-cap="${idx}"]`);
+        if (p) p.textContent = showOriginal ? (w.caption || w.caption_zh || '原站未附单张图注') : (w.caption_zh || w.caption || '原站未附单张图注');
+      });
+    });
+    document.getElementById('btn-contact').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.add('open');
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.remove('open');
+    });
+    document.getElementById('btn-lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('btn-lb-frame').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const frameless = lightbox.classList.toggle('frameless');
+      ev.currentTarget.textContent = frameless ? '画廊装裱：关' : '画廊装裱：开';
+    });
+    document.getElementById('lightbox-stage').addEventListener('click', () => lightbox.classList.remove('open'));
+
+    renderWall();
+  </script>
+</body>
+</html>
