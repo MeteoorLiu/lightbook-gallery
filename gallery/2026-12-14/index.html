@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Hiroshi Sugimoto · Theaters（Fraenkel Gallery 17幅精选展集） — 光册画廊漫步</title>
+  <meta name="description" content="中央银幕如一块凝固的白光悬浮在对称的古典剧场深处，成为整幅画面的唯一光源。沿着银幕边缘向外细看，观众席排椅、双层包厢栏杆与科林斯立柱在漫射微光中逐层浮现；拱顶中央的玫瑰浮雕与台口上方三尊暗影雕像静默俯视，门楣铭刻着佛罗伦萨文艺复兴格言“CHI VUOL ESSER LIETO S" />
+  <meta property="og:title" content="Hiroshi Sugimoto · Theaters（Fraenkel Gallery 17幅精选展集） — 光册画廊漫步" />
+  <meta property="og:description" content="中央银幕如一块凝固的白光悬浮在对称的古典剧场深处，成为整幅画面的唯一光源。沿着银幕边缘向外细看，观众席排椅、双层包厢栏杆与科林斯立柱在漫射微光中逐层浮现；拱顶中央的玫瑰浮雕与台口上方三尊暗影雕像静默俯视，门楣铭刻着佛罗伦萨文艺复兴格言“CHI VUOL ESSER LIETO S" />
+  
+  <style>
+    :root {
+      --wall: #0f1012;
+      --plaster: #17191d;
+      --plinth: #1f2228;
+      --ink: #f0ece2;
+      --muted: #9a9b98;
+      --gold: #cbb791;
+      --gold-soft: rgba(203, 183, 145, 0.2);
+      --border: rgba(240, 236, 226, 0.11);
+      --paper: #f6f2e8;
+      --paper-edge: #dfd8ca;
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(226, 206, 168, 0.16), rgba(15, 16, 18, 0) 76%);
+      --frame-shadow: 0 28px 66px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    body.theme-white {
+      --wall: #f3f0ea;
+      --plaster: #faf8f4;
+      --plinth: #ebe6dc;
+      --ink: #1b1c1e;
+      --muted: #6c6a64;
+      --gold: #8c6f43;
+      --gold-soft: rgba(140, 111, 67, 0.14);
+      --border: rgba(27, 28, 30, 0.11);
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(255, 251, 240, 0.8), rgba(243, 240, 234, 0) 76%);
+      --frame-shadow: 0 22px 46px rgba(27, 28, 30, 0.16), 0 4px 12px rgba(27, 28, 30, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--wall); color: var(--ink); font-family: var(--sans);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .app {
+      display: flex; flex-direction: column; height: 100dvh; width: 100%; max-width: 100vw; overflow: hidden;
+      background-image: var(--spotlight);
+    }
+
+    /* Top Gallery Bar */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 86%, transparent);
+      backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .brand-title {
+      font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chip-btn {
+      background: var(--plinth); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .chip-btn:hover, .chip-btn.active { border-color: var(--gold); color: var(--gold); }
+
+    /* Continuous Horizontal Gallery Wall */
+    .wall-track {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: stretch;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .wall-track::-webkit-scrollbar { display: none; }
+
+    .wall-stop {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      scroll-snap-align: center; scroll-snap-stop: always;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 64% 48% at 50% 4%, rgba(226, 206, 168, 0.13), transparent 72%);
+    }
+
+    /* Entrance Curatorial Wall */
+    .intro-card {
+      max-width: 720px; width: 100%;
+      background: color-mix(in srgb, var(--plaster) 92%, transparent);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--frame-shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      max-height: 100%; overflow-y: auto;
+    }
+    .kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .intro-author {
+      font-family: var(--serif); font-size: clamp(26px, 5vw, 42px);
+      margin: 0; line-height: 1.2; font-weight: 600;
+    }
+    .intro-series {
+      font-family: var(--serif); font-size: clamp(16px, 2.6vw, 21px);
+      color: var(--muted); margin: 0;
+    }
+    .dim-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dim-pill {
+      font-size: 11.5px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--gold-soft); color: var(--gold); background: var(--gold-soft);
+    }
+    .intro-note {
+      font-size: 15px; line-height: 1.85; color: var(--ink);
+      border-left: 2px solid var(--gold); padding-left: 14px; margin: 4px 0;
+    }
+    .intro-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .primary-btn {
+      background: var(--gold); color: #141311; border: none;
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    body.theme-white .primary-btn { color: #fbfaf6; }
+
+    /* Artwork Wall Stop */
+    .plate-stage {
+      width: 100%; max-width: 1220px; height: 100%; min-width: 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+      gap: 28px; align-items: center; overflow: hidden;
+    }
+    .frame-col {
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-frame {
+      position: relative;
+      margin: 0;
+      background: linear-gradient(145deg, #212328 0%, #131417 100%);
+      padding: clamp(7px, 1vw, 12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--frame-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+      max-width: 100%; max-height: 100%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-frame:hover { transform: translateY(-2px); }
+    .art-mat {
+      background: var(--paper);
+      padding: clamp(14px, 2.2vw, 26px) clamp(14px, 2.2vw, 26px) clamp(18px, 2.8vw, 34px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-bevel {
+      /* Real 4-sided 45-degree mitered passe-partout bevel cut */
+      border-style: solid;
+      border-width: clamp(4px, 0.55vw, 6px);
+      border-top-color: #cbc2b1;
+      border-left-color: #d7cfc0;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(140, 130, 114, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      background: #141518;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-frame img {
+      display: block; max-width: min(72vw, 720px); max-height: calc(100dvh - 210px);
+      width: auto; height: auto; object-fit: contain; background: #191b1f;
+    }
+    .img-fallback {
+      padding: 32px 24px; text-align: center; color: #5b5850; font-size: 13px; line-height: 1.7;
+      min-width: 240px;
+    }
+
+    /* Museum Wall Placard */
+    .placard {
+      width: 100%; min-width: 0;
+      background: color-mix(in srgb, var(--plaster) 90%, transparent);
+      border: 1px solid var(--border); border-left: 2px solid var(--gold);
+      border-radius: 6px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: calc(100dvh - 160px); overflow-y: auto;
+    }
+    .plate-no { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+    .plate-title { font-family: var(--serif); font-size: 18px; line-height: 1.4; margin: 0; font-weight: 600; }
+    .plate-caption { font-size: 13.5px; line-height: 1.75; color: var(--muted); margin: 0; }
+    .plate-meta {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .featured-badge {
+      display: inline-block; font-size: 10.5px; color: var(--gold);
+      border: 1px solid var(--gold); padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+    }
+
+    /* Colophon End Wall */
+    .end-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .end-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--plinth); color: var(--ink);
+    }
+    .end-link:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .notice-box {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      padding: 10px 12px; border-radius: 6px; background: var(--plinth); border: 1px solid var(--border);
+    }
+
+    /* Bottom Gallery Progress & Controls */
+    .bottombar {
+      flex: 0 0 auto;
+      padding: 8px 18px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 90%, transparent);
+      display: flex; flex-direction: column; gap: 7px; z-index: 20;
+    }
+    .progress-rail {
+      width: 100%; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--gold);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bottom-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .nav-arrows { display: flex; gap: 8px; }
+
+    /* Contact Wall Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 60;
+      background: color-mix(in srgb, var(--wall) 95%, transparent);
+      backdrop-filter: blur(14px);
+      display: none; flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    }
+    .drawer.open { display: flex; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .contact-grid {
+      flex: 1; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
+      align-content: start;
+    }
+    .contact-item {
+      background: var(--plaster); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    }
+    .contact-item.active { border-color: var(--gold); }
+    .contact-thumb {
+      aspect-ratio: 4/3; background: var(--plinth); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .contact-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Fullscreen Framed Museum Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 80;
+      background:
+        radial-gradient(ellipse 66% 52% at 50% 0%, rgba(226, 206, 168, 0.18), rgba(11, 12, 14, 0) 72%),
+        rgba(10, 11, 13, 0.97);
+      display: none; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid rgba(240, 236, 226, 0.1);
+      color: #f0ece2;
+    }
+    .lightbox-stage {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(14px, 3vw, 34px);
+      cursor: zoom-out;
+    }
+    .lb-frame {
+      background: linear-gradient(145deg, #24262c 0%, #121316 100%);
+      padding: clamp(9px, 1.2vw, 14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 34px 88px rgba(0, 0, 0, 0.8), 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lb-mat {
+      background: #f6f2e8;
+      padding: clamp(16px, 2.4vw, 28px) clamp(16px, 2.6vw, 30px) clamp(20px, 2.8vw, 32px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .lb-bevel {
+      border-style: solid;
+      border-width: clamp(5px, 0.7vw, 8px);
+      border-top-color: #c8beac;
+      border-left-color: #d6cebe;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(140, 130, 114, 0.25);
+      background: #141518;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-bevel img {
+      display: block;
+      max-width: min(80vw, 1060px);
+      max-height: calc(100dvh - 275px);
+      width: auto; height: auto; object-fit: contain;
+    }
+    .lb-plate-sig {
+      margin-top: clamp(10px, 1.5vw, 16px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: #6b655c; text-align: center;
+      max-width: 78vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox.frameless .lb-frame,
+    .lightbox.frameless .lb-mat,
+    .lightbox.frameless .lb-bevel {
+      background: transparent; padding: 0; border: 0; box-shadow: none;
+    }
+    .lightbox.frameless .lb-plate-sig { display: none; }
+    .lightbox.frameless .lb-bevel img { max-width: 96vw; max-height: calc(100dvh - 96px); }
+
+    /* Mobile Responsive Stack */
+    @media (max-width: 820px) {
+      .topbar { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; gap: 6px; }
+      .brand-title { font-size: 14.5px; }
+      .chip-btn { padding: 5px 9px; font-size: 11.5px; }
+      .bottombar { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .hint-text { display: none; }
+      .wall-stop { padding: 12px 16px; }
+      .intro-card { padding: 18px 16px; gap: 10px; }
+      .intro-note { font-size: 14px; line-height: 1.75; }
+      .plate-stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+      .art-frame { margin: 0; padding: 6px; max-width: 100%; }
+      .art-mat { padding: 10px 10px 14px; max-width: 100%; }
+      .art-bevel { border-width: 4px; max-width: 100%; }
+      .art-frame img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 340px); }
+      .lb-frame { padding: 7px; max-width: 100%; }
+      .lb-mat { padding: 12px 12px 16px; max-width: 100%; }
+      .lb-bevel { border-width: 5px; max-width: 100%; }
+      .lb-bevel img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 230px); }
+      .placard { padding: 12px 14px; max-height: 165px; gap: 6px; width: 100%; }
+      .plate-title { font-size: 15px; }
+      .plate-caption { font-size: 12.5px; line-height: 1.6; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-col">
+        <div class="brand-title">光册 · Hiroshi Sugimoto</div>
+        <div class="brand-sub">2026-12-14 · Theaters（Fraenkel Gallery 17幅精选展集）</div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="btn-lang">原文</button>
+        <button class="chip-btn" id="btn-theme">白墙</button>
+        <button class="chip-btn" id="btn-contact">全景墙</button>
+      </div>
+    </header>
+
+    <main class="wall-track" id="wall-track" aria-label="画廊漫步展墙"></main>
+
+    <footer class="bottombar">
+      <div class="progress-rail"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="bottom-row">
+        <span id="status-label" style="font-family:var(--mono);">导览序幕</span>
+        <span class="hint-text">左右滑动或滚轮漫步展墙 · 点击画作细看</span>
+        <div class="nav-arrows">
+          <button class="chip-btn" id="btn-prev">← 上一步</button>
+          <button class="chip-btn" id="btn-next">下一步 →</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer" id="contact-drawer">
+    <div class="drawer-head">
+      <strong style="font-family:var(--serif);font-size:18px;">全景展墙 · Theaters（Fraenkel Gallery 17幅精选展集）（17 幅）</strong>
+      <button class="chip-btn" id="btn-close-drawer">返回漫步</button>
+    </div>
+    <div class="contact-grid" id="contact-grid"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <span id="lightbox-meta" style="font-family:var(--mono);font-size:12px;color:#cbb791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="chip-btn" id="btn-lb-frame" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">画廊装裱：开</button>
+        <button class="chip-btn" id="btn-lb-close" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">返回展墙</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lb-frame">
+        <div class="lb-mat">
+          <div class="lb-bevel">
+            <img id="lightbox-img" alt="" />
+          </div>
+          <div class="lb-plate-sig" id="lightbox-sig"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"date": "2026-12-14", "author": "Hiroshi Sugimoto", "series_name": "Theaters（Fraenkel Gallery 17幅精选展集）", "topic": "当代观念摄影与长曝光建筑剧场 / 时间压缩与银盐光影", "reason_zh": "中央银幕如一块凝固的白光悬浮在对称的古典剧场深处，成为整幅画面的唯一光源。沿着银幕边缘向外细看，观众席排椅、双层包厢栏杆与科林斯立柱在漫射微光中逐层浮现；拱顶中央的玫瑰浮雕与台口上方三尊暗影雕像静默俯视，门楣铭刻着佛罗伦萨文艺复兴格言“CHI VUOL ESSER LIETO SIA / DI DOMAN NON C'È CERTEZZA”（明日之事无可确定）。杉本博司以整场电影时长完成单次曝光，让万千流动影像抵消为纯白空白，却把时间流逝、建筑肌理与剧场记忆反照出来；作为入画之门，它恰能牵引观者继续翻阅纽约老影院、户外汽车影院与巴黎混凝土空间的光影变奏。", "series_description_zh": "【作者定位与艺术史坐标】\n杉本博司（Hiroshi Sugimoto，1948 年生于东京）常驻东京与纽约，1970 年代起以摄影为核心展开横跨雕塑、建筑与表演艺术的实践。哈苏基金会（2001 年第 21 届哈苏国际摄影奖评语）指出，他以大画幅黑白系列将“东方冥想观念与西方文化母题”融合，借由对细节的迷恋、精湛工艺与对“时间悖论”的追问而享誉国际。他背离抓取刹那的现代主义街拍，转向概念建构与长曝光，将摄影视为“时间机器”；其作品获古根海姆美术馆等机构收藏，并于东京森美术馆、华盛顿赫希洪博物馆（2005–2006）及伦敦海沃德美术馆（2023–2024）举办大型回顾展。\n\n【本次收录作品/画册/展览背景】\n本次收录 Fraenkel Gallery 呈现的《Theaters》17 幅精选展集（1976–2017 年），涵盖纽约早期电影宫（《U.A. Fox, New York, 1976》《Trylon, New York, 1977》）、加州装饰艺术剧院（《Metropolitan Palace, Los Angeles, 1993》）、户外汽车影院（《Stadium Drive-In, Orange, 1993》等）、意大利与法国空间（《Cinema Odeon, Firenze, 2013》《Palais de Tokyo, 2013》）以及东京草月会馆与大阪 IMAX。全组均为明胶银盐暗房印相（多数装裱 20 × 24 英寸，版数 25），先后出版 2000 年及 2016 年《Theaters》专著。\n\n【核心创作理念与视觉语言】\n据杉本官网与画廊所载自述，该系列源自他拍摄美国自然史博物馆时的自问：“假如用一帧画面拍完一整部电影会怎样？答案是：你会得到一块发光的银幕。”他在开场时全开光圈打开快门，直至两小时片尾结束闭合。评论者 Veronica Simpson（2023 年海沃德展评）分析，约 172,800 帧流动影像相互叠压成耀眼白幕，反过来照亮奢华或斑驳的壁画与空座椅，将两小时压缩为凝固的“瞬间”，并依托安塞尔·亚当斯配方自配显影液的银盐工艺显现细部；同时她也诚实指出观者初看时或会疑虑重复实验与看不见电影内容的单调风险。\n\n【今日观看与创作启发】\n1. 把“曝光时长”当作叙事语法：用脚架与减光镜在夜景做数分钟长曝光，观察流动人群如何退隐、静止建筑与漫射光如何成为主角。\n2. 用“统一规则 + 场地变量”建构系列：全组维持一致规则（整场时长、正中白幕），却因建筑年代与室内外差异生出 17 种截然不同的情绪。", "homepage": "https://www.sugimotohiroshi.com/", "series_url": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "evidence_url": "https://www.studiointernational.com/hiroshi-sugimoto-review-hayward-gallery-london/", "series_count": 17, "featured_index": 2, "dimension_names": ["光线与明暗氛围", "系列叙事与编排", "人物与环境互文"], "bundled_notice": true, "works": [{"index": 1, "title": "Trylon, New York, 1977", "caption": "Hiroshi Sugimoto, Trylon, New York, 1977\ngelatin silver print, 19-1/8 x 23-3/8 inches (sheet) [48.6 x 59.4 cm], edition of 25", "caption_zh": "杉本博司，《Trylon, New York, 1977》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2025/07/SUG-222.jpg", "img_src": "./images/01.jpg", "width": 3000, "height": 2323, "is_featured": false}, {"index": 2, "title": "Imax Tempozan, Osaka, 1998", "caption": "Hiroshi Sugimoto, Imax Tempozan, Osaka, 1998\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Imax Tempozan, Osaka, 1998》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2012/01/271_I-Max-Tempozan-Osaka-1999_new.jpg", "img_src": "./images/02.jpg", "width": 1024, "height": 798, "is_featured": false}, {"index": 3, "title": "Cinema Odeon, Firenze, 2013", "caption": "Hiroshi Sugimoto, Cinema Odeon, Firenze, 2013\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Cinema Odeon, Firenze, 2013》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2012/01/SUG-280.jpg", "img_src": "./images/03.jpg", "width": 2000, "height": 1554, "is_featured": true}, {"index": 4, "title": "Carpenter Center, Richmond, 1993", "caption": "Hiroshi Sugimoto, Carpenter Center, Richmond, 1993\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Carpenter Center, Richmond, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2012/01/255_Carpenter-Center-Richmond-1993.jpg", "img_src": "./images/04.jpg", "width": 1024, "height": 801, "is_featured": false}, {"index": 5, "title": "Stadium Drive-In, Orange, 1993", "caption": "Hiroshi Sugimoto, Stadium Drive-In, Orange, 1993\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61 cm], edition of 25", "caption_zh": "杉本博司，《Stadium Drive-In, Orange, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2021/03/SUG-723.jpg", "img_src": "./images/05.jpg", "width": 1387, "height": 1080, "is_featured": false}, {"index": 6, "title": "Metropolitan Palace, Los Angeles, 1993", "caption": "Hiroshi Sugimoto, Metropolitan Palace, Los Angeles, 1993\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Metropolitan Palace, Los Angeles, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2021/03/SUG-249.jpg", "img_src": "./images/06.jpg", "width": 1389, "height": 1080, "is_featured": false}, {"index": 7, "title": "Royal, San Francisco, 1992", "caption": "Hiroshi Sugimoto, Royal, San Francisco, 1992\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Royal, San Francisco, 1992》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2021/03/SUG-244.jpg", "img_src": "./images/07.jpg", "width": 1380, "height": 1080, "is_featured": false}, {"index": 8, "title": "Studio Drive-In, Culver City, 1993", "caption": "Hiroshi Sugimoto, Studio Drive-In, Culver City, 1993\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Studio Drive-In, Culver City, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2012/01/SUG-708-1.jpg", "img_src": "./images/08.jpg", "width": 1386, "height": 1080, "is_featured": false}, {"index": 9, "title": "Palais de Tokyo, 2013", "caption": "Hiroshi Sugimoto, Palais de Tokyo, 2013\ngelatin-silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Palais de Tokyo, 2013》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2016/10/SUG-279-2-scaled.jpg", "img_src": "./images/09.jpg", "width": 2560, "height": 1996, "is_featured": false}, {"index": 10, "title": "Sogetsu Hall, Tokyo, 2017", "caption": "Hiroshi Sugimoto, Sogetsu Hall, Tokyo, 2017\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Sogetsu Hall, Tokyo, 2017》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2023/09/SUG-00.012.jpg", "img_src": "./images/10.jpg", "width": 3000, "height": 2403, "is_featured": false}, {"index": 11, "title": "Los Altos Drive-In, Lakewood, Colorado, 1993", "caption": "Hiroshi Sugimoto, Los Altos Drive-In, Lakewood, Colorado, 1993\ngelatin silver print, 20 x 25 inches (mount) [50.8 x 63.5 cm], edition of 25", "caption_zh": "杉本博司，《Los Altos Drive-In, Lakewood, Colorado, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2023/09/SUG-720.jpg", "img_src": "./images/11.jpg", "width": 3000, "height": 2335, "is_featured": false}, {"index": 12, "title": "Cinema Teatro Nuovo, San Gimignano, 2014", "caption": "Hiroshi Sugimoto, Cinema Teatro Nuovo, San Gimignano, 2014\ngelatin silver print, 20 x 25 inches (mount) [50.8 x 61 cm], edition of 25", "caption_zh": "杉本博司，《Cinema Teatro Nuovo, San Gimignano, 2014》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2023/09/SUG-282.jpg", "img_src": "./images/12.jpg", "width": 3000, "height": 2337, "is_featured": false}, {"index": 13, "title": "Hi Way 39 Drive-In, Orange, 1993", "caption": "Hiroshi Sugimoto, Hi Way 39 Drive-In, Orange, 1993\ngelatin silver print", "caption_zh": "杉本博司，《Hi Way 39 Drive-In, Orange, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2025/03/SUG-715.jpg", "img_src": "./images/13.jpg", "width": 3000, "height": 2329, "is_featured": false}, {"index": 14, "title": "U.A. Fox, New York, 1976", "caption": "Hiroshi Sugimoto, U.A. Fox, New York, 1976\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《U.A. Fox, New York, 1976》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2023/09/SUG-229.jpg", "img_src": "./images/14.jpg", "width": 3000, "height": 2343, "is_featured": false}, {"index": 15, "title": "Azusa Drive-In, Azusa, 1993", "caption": "Hiroshi Sugimoto, Azusa Drive-In, Azusa, 1993\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Azusa Drive-In, Azusa, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2023/09/SUG-732.jpg", "img_src": "./images/15.jpg", "width": 3000, "height": 2332, "is_featured": false}, {"index": 16, "title": "U.A. Belle Beau, New York, 1977", "caption": "Hiroshi Sugimoto, U.A. Belle Beau, New York, 1977\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《U.A. Belle Beau, New York, 1977》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2023/09/SUG-226.jpg", "img_src": "./images/16.jpg", "width": 3000, "height": 2343, "is_featured": false}, {"index": 17, "title": "Rialto, Pasadena, 1993", "caption": "Hiroshi Sugimoto, Rialto, Pasadena, 1993\ngelatin silver print, 20 x 24 inches (mount) [50.8 x 61.0 cm], edition of 25", "caption_zh": "杉本博司，《Rialto, Pasadena, 1993》，明胶银盐印相（Gelatin silver print）", "source": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-theaters", "remote_url": "https://fraenkelgallery.com/wp-content/uploads/2023/09/SUG-252.jpg", "img_src": "./images/17.jpg", "width": 3000, "height": 2345, "is_featured": false}]};
+    let showOriginal = false;
+    let currentStop = 0;
+    const totalStops = DATA.works.length + 2; // 0: intro, 1..N: works, N+1: colophon
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const track = document.getElementById('wall-track');
+    const progressFill = document.getElementById('progress-fill');
+    const statusLabel = document.getElementById('status-label');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function renderWall() {
+      const stops = [];
+      // 0. Curatorial Intro Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="0">
+          <article class="intro-card">
+            <div class="kicker">LIGHTBOOK GALLERY WALK · ${esc(DATA.date)} · ${esc(DATA.topic)}</div>
+            <h1 class="intro-author">${esc(DATA.author)}</h1>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            ${DATA.dimension_names.length ? `<div class="dim-row">${DATA.dimension_names.map((d) => `<span class="dim-pill">${esc(d)}</span>`).join('')}</div>` : ''}
+            <div class="intro-note">${esc(DATA.reason_zh)}</div>
+            ${DATA.series_description_zh ? `<div style="font-size:13.5px;color:var(--muted);line-height:1.78;margin:0;white-space:pre-line;">${esc(DATA.series_description_zh)}</div>` : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">本展厅共收录 ${DATA.series_count} 幅作品 · 原画幅装裱</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary-btn" id="btn-enter-featured">直达今日推荐（第 ${DATA.featured_index + 1} 幅）→</button>
+                <button class="chip-btn" id="btn-enter-first">从第 1 幅漫步</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      `);
+
+      // 1..N. Artwork Plates
+      DATA.works.forEach((w, idx) => {
+        const stopIdx = idx + 1;
+        const cap = showOriginal ? (w.caption || w.caption_zh || '') : (w.caption_zh || w.caption || '');
+        const dimTxt = (w.width && w.height) ? `${w.width} × ${w.height}` : '';
+        stops.push(`
+          <section class="wall-stop" data-stop="${stopIdx}">
+            <div class="plate-stage">
+              <div class="frame-col">
+                <figure class="art-frame" data-zoom="${esc(w.img_src)}" data-plate="PLATE ${String(w.index).padStart(2, '0')}" data-title="${esc(w.title)}">
+                  <div class="art-mat">
+                    <div class="art-bevel">
+                      <img loading="${idx <= DATA.featured_index + 2 ? 'eager' : 'lazy'}"
+                           src="${esc(w.img_src)}"
+                           alt="${esc(w.title)}"
+                           referrerpolicy="no-referrer"
+                           onerror="this.parentElement.innerHTML='<div class=img-fallback>原站图片暂无法直连加载<br><a href=\'${esc(w.source)}\' target=_blank rel=noopener>前往原站查看此作品 ↗</a></div>'" />
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <aside class="placard">
+                <div class="plate-no">PLATE ${String(w.index).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}${w.is_featured ? '<span class="featured-badge">今日推荐</span>' : ''}</div>
+                <h2 class="plate-title">${esc(w.title)}</h2>
+                ${cap ? `<p class="plate-caption" data-plate-cap="${idx}">${esc(cap)}</p>` : `<p class="plate-caption">原站未附单张图注</p>`}
+                <div class="plate-meta">
+                  ${dimTxt ? `<span>${esc(dimTxt)}</span>` : ''}
+                  <a href="${esc(w.source)}" target="_blank" rel="noopener noreferrer">原站出处 ↗</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+        `);
+      });
+
+      // N+1. Colophon End Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="${totalStops - 1}">
+          <article class="intro-card">
+            <div class="kicker">EXHIBITION COLOPHON · 展览尾声</div>
+            <h2 class="intro-author" style="font-size:clamp(22px,4vw,32px);">${esc(DATA.author)}</h2>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            <p style="font-size:14px;line-height:1.8;color:var(--muted);margin:0;">感谢漫步本次展厅。所有摄影作品版权均归原作者及相关机构所有，欢迎前往原始出处继续探索摄影师更多系列。</p>
+            <div class="end-links">
+              <a class="end-link" href="${esc(DATA.series_url)}" target="_blank" rel="noopener noreferrer">系列原网页 ↗</a>
+              <a class="end-link" href="${esc(DATA.homepage)}" target="_blank" rel="noopener noreferrer">摄影师主页 ↗</a>
+              <a class="end-link" href="${esc(DATA.evidence_url)}" target="_blank" rel="noopener noreferrer">独立专业评价出处 ↗</a>
+            </div>
+            ${DATA.bundled_notice ? '<div class="notice-box">本页面包含压缩展示副本以便好友顺畅欣赏，仅供私下学习交流，请勿二次传播或用于商业用途。</div>' : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">CURATED WITH 光册 · LIGHTBOOK 2.0</span>
+              <button class="chip-btn" id="btn-back-start">回到导览序幕</button>
+            </div>
+          </article>
+        </section>
+      `);
+
+      track.innerHTML = stops.join('');
+      document.getElementById('btn-enter-featured')?.addEventListener('click', () => goStop(DATA.featured_index + 1));
+      document.getElementById('btn-enter-first')?.addEventListener('click', () => goStop(1));
+      document.getElementById('btn-back-start')?.addEventListener('click', () => goStop(0));
+      track.querySelectorAll('.art-frame').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const img = fig.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          const plate = fig.dataset.plate || '';
+          const title = fig.dataset.title || '';
+          document.getElementById('lightbox-meta').textContent = `${plate} · ${DATA.author}`;
+          document.getElementById('lightbox-sig').textContent = `${plate}  —  ${title}`;
+          lightbox.classList.add('open');
+        });
+      });
+      renderContactGrid();
+      updateStatus(0);
+    }
+
+    function renderContactGrid() {
+      const grid = document.getElementById('contact-grid');
+      grid.innerHTML = DATA.works.map((w, idx) => `
+        <div class="contact-item ${currentStop === idx + 1 ? 'active' : ''}" data-go="${idx + 1}">
+          <div class="contact-thumb"><img loading="lazy" src="${esc(w.img_src)}" alt="" referrerpolicy="no-referrer" /></div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--gold);">PLATE ${String(w.index).padStart(2, '0')}${w.is_featured ? ' ★' : ''}</div>
+          <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(w.title)}</div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.contact-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.getElementById('contact-drawer').classList.remove('open');
+          goStop(Number(el.dataset.go));
+        });
+      });
+    }
+
+    function goStop(idx) {
+      const clamped = Math.max(0, Math.min(totalStops - 1, idx));
+      const target = track.querySelector(`[data-stop="${clamped}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      updateStatus(clamped);
+    }
+
+    function updateStatus(idx) {
+      currentStop = idx;
+      const pct = totalStops > 1 ? (idx / (totalStops - 1)) * 100 : 0;
+      progressFill.style.width = pct.toFixed(1) + '%';
+      if (idx === 0) statusLabel.textContent = '导览序幕';
+      else if (idx === totalStops - 1) statusLabel.textContent = '展览尾声';
+      else statusLabel.textContent = `PLATE ${String(idx).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}`;
+      document.querySelectorAll('.contact-item').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.go) === idx);
+      });
+    }
+
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        updateStatus(Math.max(0, Math.min(totalStops - 1, idx)));
+      }, 60);
+    }, { passive: true });
+
+    // Desktop mouse wheel -> smooth horizontal gallery walk
+    track.addEventListener('wheel', (ev) => {
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        track.scrollBy({ left: ev.deltaY * 1.6, behavior: 'auto' });
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (ev) => {
+      if (lightbox.classList.contains('open')) {
+        if (ev.key === 'Escape') lightbox.classList.remove('open');
+        return;
+      }
+      if (ev.key === 'ArrowRight') goStop(currentStop + 1);
+      else if (ev.key === 'ArrowLeft') goStop(currentStop - 1);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => goStop(currentStop - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goStop(currentStop + 1));
+    document.getElementById('btn-theme').addEventListener('click', (ev) => {
+      const isWhite = document.body.classList.toggle('theme-white');
+      ev.currentTarget.textContent = isWhite ? '暗房' : '白墙';
+    });
+    document.getElementById('btn-lang').addEventListener('click', (ev) => {
+      showOriginal = !showOriginal;
+      ev.currentTarget.textContent = showOriginal ? '中文' : '原文';
+      DATA.works.forEach((w, idx) => {
+        const p = document.querySelector(`[data-plate-cap="${idx}"]`);
+        if (p) p.textContent = showOriginal ? (w.caption || w.caption_zh || '原站未附单张图注') : (w.caption_zh || w.caption || '原站未附单张图注');
+      });
+    });
+    document.getElementById('btn-contact').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.add('open');
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.remove('open');
+    });
+    document.getElementById('btn-lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('btn-lb-frame').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const frameless = lightbox.classList.toggle('frameless');
+      ev.currentTarget.textContent = frameless ? '画廊装裱：关' : '画廊装裱：开';
+    });
+    document.getElementById('lightbox-stage').addEventListener('click', () => lightbox.classList.remove('open'));
+
+    renderWall();
+  </script>
+</body>
+</html>
