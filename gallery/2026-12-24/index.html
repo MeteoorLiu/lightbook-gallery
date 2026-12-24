@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Martin Parr · The Last Resort（Rocket Gallery 2026 伦敦遗作个展 9 幅 C-type 作品选） — 光册画廊漫步</title>
+  <meta name="description" content="这幅《最后的度假地 28》以一根红白漆铁柱将海滨凉亭劈成两半，是理解马丁·帕尔式荒诞编舞与社会凝视的最佳入口。铁柱左侧，塞满白色泡沫餐盒与塑料瓶的铁丝垃圾筐正悬在婴儿推车正上方，车里的幼儿低头舔着甜筒，扶手上挂着超市塑料袋；铁柱底座与地面则散落着泡沫盒、木质薯条叉与滚落的易拉罐。" />
+  <meta property="og:title" content="Martin Parr · The Last Resort（Rocket Gallery 2026 伦敦遗作个展 9 幅 C-type 作品选） — 光册画廊漫步" />
+  <meta property="og:description" content="这幅《最后的度假地 28》以一根红白漆铁柱将海滨凉亭劈成两半，是理解马丁·帕尔式荒诞编舞与社会凝视的最佳入口。铁柱左侧，塞满白色泡沫餐盒与塑料瓶的铁丝垃圾筐正悬在婴儿推车正上方，车里的幼儿低头舔着甜筒，扶手上挂着超市塑料袋；铁柱底座与地面则散落着泡沫盒、木质薯条叉与滚落的易拉罐。" />
+  
+  <style>
+    :root {
+      --wall: #0f1012;
+      --plaster: #17191d;
+      --plinth: #1f2228;
+      --ink: #f0ece2;
+      --muted: #9a9b98;
+      --gold: #cbb791;
+      --gold-soft: rgba(203, 183, 145, 0.2);
+      --border: rgba(240, 236, 226, 0.11);
+      --paper: #f6f2e8;
+      --paper-edge: #dfd8ca;
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(226, 206, 168, 0.16), rgba(15, 16, 18, 0) 76%);
+      --frame-shadow: 0 28px 66px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    body.theme-white {
+      --wall: #f3f0ea;
+      --plaster: #faf8f4;
+      --plinth: #ebe6dc;
+      --ink: #1b1c1e;
+      --muted: #6c6a64;
+      --gold: #8c6f43;
+      --gold-soft: rgba(140, 111, 67, 0.14);
+      --border: rgba(27, 28, 30, 0.11);
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(255, 251, 240, 0.8), rgba(243, 240, 234, 0) 76%);
+      --frame-shadow: 0 22px 46px rgba(27, 28, 30, 0.16), 0 4px 12px rgba(27, 28, 30, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--wall); color: var(--ink); font-family: var(--sans);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .app {
+      display: flex; flex-direction: column; height: 100dvh; width: 100%; max-width: 100vw; overflow: hidden;
+      background-image: var(--spotlight);
+    }
+
+    /* Top Gallery Bar */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 86%, transparent);
+      backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .brand-title {
+      font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chip-btn {
+      background: var(--plinth); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .chip-btn:hover, .chip-btn.active { border-color: var(--gold); color: var(--gold); }
+
+    /* Continuous Horizontal Gallery Wall */
+    .wall-track {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: stretch;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .wall-track::-webkit-scrollbar { display: none; }
+
+    .wall-stop {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      scroll-snap-align: center; scroll-snap-stop: always;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 64% 48% at 50% 4%, rgba(226, 206, 168, 0.13), transparent 72%);
+    }
+
+    /* Entrance Curatorial Wall */
+    .intro-card {
+      max-width: 720px; width: 100%;
+      background: color-mix(in srgb, var(--plaster) 92%, transparent);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--frame-shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      max-height: 100%; overflow-y: auto;
+    }
+    .kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .intro-author {
+      font-family: var(--serif); font-size: clamp(26px, 5vw, 42px);
+      margin: 0; line-height: 1.2; font-weight: 600;
+    }
+    .intro-series {
+      font-family: var(--serif); font-size: clamp(16px, 2.6vw, 21px);
+      color: var(--muted); margin: 0;
+    }
+    .dim-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dim-pill {
+      font-size: 11.5px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--gold-soft); color: var(--gold); background: var(--gold-soft);
+    }
+    .intro-note {
+      font-size: 15px; line-height: 1.85; color: var(--ink);
+      border-left: 2px solid var(--gold); padding-left: 14px; margin: 4px 0;
+    }
+    .intro-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .primary-btn {
+      background: var(--gold); color: #141311; border: none;
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    body.theme-white .primary-btn { color: #fbfaf6; }
+
+    /* Artwork Wall Stop */
+    .plate-stage {
+      width: 100%; max-width: 1220px; height: 100%; min-width: 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+      gap: 28px; align-items: center; overflow: hidden;
+    }
+    .frame-col {
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-frame {
+      position: relative;
+      margin: 0;
+      background: linear-gradient(145deg, #212328 0%, #131417 100%);
+      padding: clamp(7px, 1vw, 12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--frame-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+      max-width: 100%; max-height: 100%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-frame:hover { transform: translateY(-2px); }
+    .art-mat {
+      background: var(--paper);
+      padding: clamp(14px, 2.2vw, 26px) clamp(14px, 2.2vw, 26px) clamp(18px, 2.8vw, 34px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-bevel {
+      /* Real 4-sided 45-degree mitered passe-partout bevel cut */
+      border-style: solid;
+      border-width: clamp(4px, 0.55vw, 6px);
+      border-top-color: #cbc2b1;
+      border-left-color: #d7cfc0;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(140, 130, 114, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      background: #141518;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-frame img {
+      display: block; max-width: min(72vw, 720px); max-height: calc(100dvh - 210px);
+      width: auto; height: auto; object-fit: contain; background: #191b1f;
+    }
+    .img-fallback {
+      padding: 32px 24px; text-align: center; color: #5b5850; font-size: 13px; line-height: 1.7;
+      min-width: 240px;
+    }
+
+    /* Museum Wall Placard */
+    .placard {
+      width: 100%; min-width: 0;
+      background: color-mix(in srgb, var(--plaster) 90%, transparent);
+      border: 1px solid var(--border); border-left: 2px solid var(--gold);
+      border-radius: 6px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: calc(100dvh - 160px); overflow-y: auto;
+    }
+    .plate-no { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+    .plate-title { font-family: var(--serif); font-size: 18px; line-height: 1.4; margin: 0; font-weight: 600; }
+    .plate-caption { font-size: 13.5px; line-height: 1.75; color: var(--muted); margin: 0; }
+    .plate-meta {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .featured-badge {
+      display: inline-block; font-size: 10.5px; color: var(--gold);
+      border: 1px solid var(--gold); padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+    }
+
+    /* Colophon End Wall */
+    .end-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .end-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--plinth); color: var(--ink);
+    }
+    .end-link:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .notice-box {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      padding: 10px 12px; border-radius: 6px; background: var(--plinth); border: 1px solid var(--border);
+    }
+
+    /* Bottom Gallery Progress & Controls */
+    .bottombar {
+      flex: 0 0 auto;
+      padding: 8px 18px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 90%, transparent);
+      display: flex; flex-direction: column; gap: 7px; z-index: 20;
+    }
+    .progress-rail {
+      width: 100%; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--gold);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bottom-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .nav-arrows { display: flex; gap: 8px; }
+
+    /* Contact Wall Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 60;
+      background: color-mix(in srgb, var(--wall) 95%, transparent);
+      backdrop-filter: blur(14px);
+      display: none; flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    }
+    .drawer.open { display: flex; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .contact-grid {
+      flex: 1; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
+      align-content: start;
+    }
+    .contact-item {
+      background: var(--plaster); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    }
+    .contact-item.active { border-color: var(--gold); }
+    .contact-thumb {
+      aspect-ratio: 4/3; background: var(--plinth); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .contact-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Fullscreen Framed Museum Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 80;
+      background:
+        radial-gradient(ellipse 66% 52% at 50% 0%, rgba(226, 206, 168, 0.18), rgba(11, 12, 14, 0) 72%),
+        rgba(10, 11, 13, 0.97);
+      display: none; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid rgba(240, 236, 226, 0.1);
+      color: #f0ece2;
+    }
+    .lightbox-stage {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(14px, 3vw, 34px);
+      cursor: zoom-out;
+    }
+    .lb-frame {
+      background: linear-gradient(145deg, #24262c 0%, #121316 100%);
+      padding: clamp(9px, 1.2vw, 14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 34px 88px rgba(0, 0, 0, 0.8), 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lb-mat {
+      background: #f6f2e8;
+      padding: clamp(16px, 2.4vw, 28px) clamp(16px, 2.6vw, 30px) clamp(20px, 2.8vw, 32px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .lb-bevel {
+      border-style: solid;
+      border-width: clamp(5px, 0.7vw, 8px);
+      border-top-color: #c8beac;
+      border-left-color: #d6cebe;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(140, 130, 114, 0.25);
+      background: #141518;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-bevel img {
+      display: block;
+      max-width: min(80vw, 1060px);
+      max-height: calc(100dvh - 275px);
+      width: auto; height: auto; object-fit: contain;
+    }
+    .lb-plate-sig {
+      margin-top: clamp(10px, 1.5vw, 16px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: #6b655c; text-align: center;
+      max-width: 78vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox.frameless .lb-frame,
+    .lightbox.frameless .lb-mat,
+    .lightbox.frameless .lb-bevel {
+      background: transparent; padding: 0; border: 0; box-shadow: none;
+    }
+    .lightbox.frameless .lb-plate-sig { display: none; }
+    .lightbox.frameless .lb-bevel img { max-width: 96vw; max-height: calc(100dvh - 96px); }
+
+    /* Mobile Responsive Stack */
+    @media (max-width: 820px) {
+      .topbar { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; gap: 6px; }
+      .brand-title { font-size: 14.5px; }
+      .chip-btn { padding: 5px 9px; font-size: 11.5px; }
+      .bottombar { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .hint-text { display: none; }
+      .wall-stop { padding: 12px 16px; }
+      .intro-card { padding: 18px 16px; gap: 10px; }
+      .intro-note { font-size: 14px; line-height: 1.75; }
+      .plate-stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+      .art-frame { margin: 0; padding: 6px; max-width: 100%; }
+      .art-mat { padding: 10px 10px 14px; max-width: 100%; }
+      .art-bevel { border-width: 4px; max-width: 100%; }
+      .art-frame img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 340px); }
+      .lb-frame { padding: 7px; max-width: 100%; }
+      .lb-mat { padding: 12px 12px 16px; max-width: 100%; }
+      .lb-bevel { border-width: 5px; max-width: 100%; }
+      .lb-bevel img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 230px); }
+      .placard { padding: 12px 14px; max-height: 165px; gap: 6px; width: 100%; }
+      .plate-title { font-size: 15px; }
+      .plate-caption { font-size: 12.5px; line-height: 1.6; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-col">
+        <div class="brand-title">光册 · Martin Parr</div>
+        <div class="brand-sub">2026-12-24 · The Last Resort（Rocket Gallery 2026 伦敦遗作个展 9 幅 C-type 作品选）</div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="btn-lang">原文</button>
+        <button class="chip-btn" id="btn-theme">白墙</button>
+        <button class="chip-btn" id="btn-contact">全景墙</button>
+      </div>
+    </header>
+
+    <main class="wall-track" id="wall-track" aria-label="画廊漫步展墙"></main>
+
+    <footer class="bottombar">
+      <div class="progress-rail"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="bottom-row">
+        <span id="status-label" style="font-family:var(--mono);">导览序幕</span>
+        <span class="hint-text">左右滑动或滚轮漫步展墙 · 点击画作细看</span>
+        <div class="nav-arrows">
+          <button class="chip-btn" id="btn-prev">← 上一步</button>
+          <button class="chip-btn" id="btn-next">下一步 →</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer" id="contact-drawer">
+    <div class="drawer-head">
+      <strong style="font-family:var(--serif);font-size:18px;">全景展墙 · The Last Resort（Rocket Gallery 2026 伦敦遗作个展 9 幅 C-type 作品选）（9 幅）</strong>
+      <button class="chip-btn" id="btn-close-drawer">返回漫步</button>
+    </div>
+    <div class="contact-grid" id="contact-grid"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <span id="lightbox-meta" style="font-family:var(--mono);font-size:12px;color:#cbb791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="chip-btn" id="btn-lb-frame" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">画廊装裱：开</button>
+        <button class="chip-btn" id="btn-lb-close" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">返回展墙</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lb-frame">
+        <div class="lb-mat">
+          <div class="lb-bevel">
+            <img id="lightbox-img" alt="" />
+          </div>
+          <div class="lb-plate-sig" id="lightbox-sig"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"date": "2026-12-24", "author": "Martin Parr", "series_name": "The Last Resort（Rocket Gallery 2026 伦敦遗作个展 9 幅 C-type 作品选）", "topic": "新纪实与彩色街头摄影 / 撒切尔时代英国海滨消费景观", "reason_zh": "这幅《最后的度假地 28》以一根红白漆铁柱将海滨凉亭劈成两半，是理解马丁·帕尔式荒诞编舞与社会凝视的最佳入口。铁柱左侧，塞满白色泡沫餐盒与塑料瓶的铁丝垃圾筐正悬在婴儿推车正上方，车里的幼儿低头舔着甜筒，扶手上挂着超市塑料袋；铁柱底座与地面则散落着泡沫盒、木质薯条叉与滚落的易拉罐。铁柱右侧红长椅上，穿黄绿碎花裙的老妇人与戴平顶帽、穿粗呢西装的老先生正静静吃着纸袋里的薯条，两人中间摆着一只蓝色保温瓶；就在老先生身后，一位穿薄荷绿上衣的女子突然转身，抬臂斜指向画外蓝天。强闪光灯把红漆、碎花、泡沫塑料与柏油地面的颗粒推到同样锐利的平面上，各自错开的视线让日常闲暇、市政失序与滑稽瞬间在同一帧里同时发声。", "series_description_zh": "【作者定位与艺术史坐标】马丁·帕尔（Martin Parr，1952–2025）是战后英国纪实与当代摄影最具代表性的人物之一，长期为玛格南图片社（Magnum Photos）正式成员，生前出版逾 175 本摄影书，2017 年在布里斯托尔创立马丁·帕尔基金会（Martin Parr Foundation），2021 年获授大英帝国司令勋章（CBE），2023 年获 Photo London 摄影大师奖，作品被泰特美术馆、V&A 博物馆、纽约 MoMA、旧金山现代艺术博物馆、盖蒂博物馆、华盛顿国家美术馆及法国国家图书馆等公共机构收藏。在传统英国人文黑白纪实转向新彩色与当代消费文化批判的坐标中，帕尔与托尼·雷-琼斯以来的英国讽刺传统及加里·威诺格兰德的喜剧错位感对话，用高饱和中画幅彩色与直射闪光灯将日常休闲本身变成现代社会切片。\n\n【本次收录作品/画册/展览背景】《最后的度假地》（The Last Resort）摄于 1983 至 1985 年夏秋之交的英格兰默西塞德郡新布莱顿（New Brighton）海滨度假区——当时帕尔与妻子苏西正居住在毗邻的沃勒西。1986 年同名摄影书自出版并在伦敦蛇形画廊（Serpentine Gallery）首展，正值其四十周年之际，长期代理帕尔英国遗产的伦敦 Rocket Gallery 于 2026 年 9 月 25 日至 10 月 31 日举办同名遗作个展，呈现由原底片印制的历史富士彩色 C-type 印相（Historical Fujicolor C-type photographs）及八十年代复古印相。本收录依原展网页顺序完整纳入全部 9 幅 C-type 摄影正作（另含 2 幅 1986 初版与 2008 再版书影静物照未列入作品清单）。同年，布里斯托尔马丁·帕尔基金会、巴黎网球场美术馆（Jeu de Paume《Global Warning》）及首尔市立美术馆（SeMA）亦分别推出其四十周年或大型回顾展。\n\n【核心创作理念与视觉语言】原展页面未单列作者第一人称自述；据《Aperture》2024 年 4 月 5 日 Alistair O’Neill 专访，帕尔在布里斯托尔直言自己不进影棚，而始终“走出真实世界去尝试拍出成立且耐看的画面”。在《最后的度假地》中，他采用 Plaubel Makina 67 中画幅相机配合日光补光闪光灯，把阴晴不定的海边日光压成接近商业广告的锐利色彩，让垃圾、炸鱼薯条、晒伤皮肤与塑料充气玩具获得同等的物质存在感。专业评论对此亦长期保留重要分歧：1986 年蛇形画廊展出后，《Arts Review》的 David Lee 批评帕尔让英国工人阶级沦为“供更世故观众取笑的活靶子”，《British Journal of Photography》的 Robert Morris 斥之为“潮湿窒息的噩梦世界”；而 2002 年巴比肯艺术中心巡展图录策展人 Val Williams 辩称其“如流行金曲般抒情、如音乐厅般喧闹”；2026 年 5 月 Mark Durden 在《1000 Words》评 Jeu de Paume 回顾展时再次提醒，溢出垃圾箱固然折射撒切尔时期北方公共失修，却也带来“邋遢的贬抑联想”，且帕尔镜头下的人物常倾向作为喜剧符号而非保留个人神秘感。\n\n【今日观看与创作启发】1. 尝试在强日光或杂乱街头启用轻度机顶补光闪光（Fill Flash），观察前景人物衣物、食品包装与地景色彩如何被同步“拉平并提纯”，体会色彩饱和度与讽刺距离感的关系。2. 选片时训练“多视线与边缘物体关联”意识：不急着裁掉垃圾桶、塑料袋或角落里举手指路的路人，检查前景物件与背景人物的错位是否构成了第二层耐读的画面叙事。", "homepage": "https://www.rocketgallery.com/artists/martin-parr", "series_url": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "evidence_url": "https://1000wordsmag.com/what-is-there-still-to-learn-from-martin-parr/", "series_count": 9, "featured_index": 6, "dimension_names": ["色彩与媒介语言", "瞬间与情绪张力", "系列叙事与编排"], "bundled_notice": true, "works": [{"index": 1, "title": "The Last Resort 23", "caption": "Martin Parr | The Last Resort 23 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 23》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_1b15384937624c64a23ccac70534e28e~mv2_d_3000_2000_s_2.jpg", "img_src": "./images/01.jpg", "width": 3000, "height": 2000, "is_featured": false}, {"index": 2, "title": "The Last Resort 1", "caption": "Martin Parr | The Last Resort 1 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 1》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_f49fa140967943e98fd2efdc2eb7ee67~mv2.jpg", "img_src": "./images/02.jpg", "width": 5000, "height": 4019, "is_featured": false}, {"index": 3, "title": "The Last Resort 31", "caption": "Martin Parr | The Last Resort 31 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 31》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_daff9dce725f48bc818cab15bc649a50~mv2.jpg", "img_src": "./images/03.jpg", "width": 5000, "height": 4086, "is_featured": false}, {"index": 4, "title": "The Last Resort 35", "caption": "Martin Parr | The Last Resort 35 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 35》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_fb1cb07febc743638426a75f7e6b7e7d~mv2.jpg", "img_src": "./images/04.jpg", "width": 5000, "height": 4037, "is_featured": false}, {"index": 5, "title": "The Last Resort 24", "caption": "Martin Parr | The Last Resort 24 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 24》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_247beda83f9f4027829a694d4bfda6f7~mv2.jpg", "img_src": "./images/05.jpg", "width": 5000, "height": 4059, "is_featured": false}, {"index": 6, "title": "The Last Resort 6", "caption": "Martin Parr | The Last Resort 6 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 6》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_c5b3b3017c124c3c9d1772365e4e55b1~mv2.jpg", "img_src": "./images/06.jpg", "width": 5000, "height": 4083, "is_featured": false}, {"index": 7, "title": "The Last Resort 28", "caption": "Martin Parr | The Last Resort 28 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 28》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_aecaf3b42edf48609c1b6269558d527a~mv2.jpg", "img_src": "./images/07.jpg", "width": 5000, "height": 4053, "is_featured": true}, {"index": 8, "title": "The Last Resort 9", "caption": "Martin Parr | The Last Resort 9 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 9》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_f8957ece0f0c454191ae113ae93b3978~mv2.jpg", "img_src": "./images/08.jpg", "width": 5000, "height": 4079, "is_featured": false}, {"index": 9, "title": "The Last Resort 14", "caption": "Martin Parr | The Last Resort 14 | C-type photograph", "caption_zh": "马丁·帕尔《最后的度假地 14》，C-type 彩色印相", "source": "https://www.rocketgallery.com/2026-martin-parr-the-last-resort", "remote_url": "https://static.wixstatic.com/media/9b4650_ece01415cfd94809bdfb1363cd65b19d~mv2_d_3000_2000_s_2.jpg", "img_src": "./images/09.jpg", "width": 3000, "height": 2000, "is_featured": false}]};
+    let showOriginal = false;
+    let currentStop = 0;
+    const totalStops = DATA.works.length + 2; // 0: intro, 1..N: works, N+1: colophon
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const track = document.getElementById('wall-track');
+    const progressFill = document.getElementById('progress-fill');
+    const statusLabel = document.getElementById('status-label');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function renderWall() {
+      const stops = [];
+      // 0. Curatorial Intro Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="0">
+          <article class="intro-card">
+            <div class="kicker">LIGHTBOOK GALLERY WALK · ${esc(DATA.date)} · ${esc(DATA.topic)}</div>
+            <h1 class="intro-author">${esc(DATA.author)}</h1>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            ${DATA.dimension_names.length ? `<div class="dim-row">${DATA.dimension_names.map((d) => `<span class="dim-pill">${esc(d)}</span>`).join('')}</div>` : ''}
+            <div class="intro-note">${esc(DATA.reason_zh)}</div>
+            ${DATA.series_description_zh ? `<div style="font-size:13.5px;color:var(--muted);line-height:1.78;margin:0;white-space:pre-line;">${esc(DATA.series_description_zh)}</div>` : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">本展厅共收录 ${DATA.series_count} 幅作品 · 原画幅装裱</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary-btn" id="btn-enter-featured">直达今日推荐（第 ${DATA.featured_index + 1} 幅）→</button>
+                <button class="chip-btn" id="btn-enter-first">从第 1 幅漫步</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      `);
+
+      // 1..N. Artwork Plates
+      DATA.works.forEach((w, idx) => {
+        const stopIdx = idx + 1;
+        const cap = showOriginal ? (w.caption || w.caption_zh || '') : (w.caption_zh || w.caption || '');
+        const dimTxt = (w.width && w.height) ? `${w.width} × ${w.height}` : '';
+        stops.push(`
+          <section class="wall-stop" data-stop="${stopIdx}">
+            <div class="plate-stage">
+              <div class="frame-col">
+                <figure class="art-frame" data-zoom="${esc(w.img_src)}" data-plate="PLATE ${String(w.index).padStart(2, '0')}" data-title="${esc(w.title)}">
+                  <div class="art-mat">
+                    <div class="art-bevel">
+                      <img loading="${idx <= DATA.featured_index + 2 ? 'eager' : 'lazy'}"
+                           src="${esc(w.img_src)}"
+                           alt="${esc(w.title)}"
+                           referrerpolicy="no-referrer"
+                           onerror="this.parentElement.innerHTML='<div class=img-fallback>原站图片暂无法直连加载<br><a href=\'${esc(w.source)}\' target=_blank rel=noopener>前往原站查看此作品 ↗</a></div>'" />
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <aside class="placard">
+                <div class="plate-no">PLATE ${String(w.index).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}${w.is_featured ? '<span class="featured-badge">今日推荐</span>' : ''}</div>
+                <h2 class="plate-title">${esc(w.title)}</h2>
+                ${cap ? `<p class="plate-caption" data-plate-cap="${idx}">${esc(cap)}</p>` : `<p class="plate-caption">原站未附单张图注</p>`}
+                <div class="plate-meta">
+                  ${dimTxt ? `<span>${esc(dimTxt)}</span>` : ''}
+                  <a href="${esc(w.source)}" target="_blank" rel="noopener noreferrer">原站出处 ↗</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+        `);
+      });
+
+      // N+1. Colophon End Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="${totalStops - 1}">
+          <article class="intro-card">
+            <div class="kicker">EXHIBITION COLOPHON · 展览尾声</div>
+            <h2 class="intro-author" style="font-size:clamp(22px,4vw,32px);">${esc(DATA.author)}</h2>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            <p style="font-size:14px;line-height:1.8;color:var(--muted);margin:0;">感谢漫步本次展厅。所有摄影作品版权均归原作者及相关机构所有，欢迎前往原始出处继续探索摄影师更多系列。</p>
+            <div class="end-links">
+              <a class="end-link" href="${esc(DATA.series_url)}" target="_blank" rel="noopener noreferrer">系列原网页 ↗</a>
+              <a class="end-link" href="${esc(DATA.homepage)}" target="_blank" rel="noopener noreferrer">摄影师主页 ↗</a>
+              <a class="end-link" href="${esc(DATA.evidence_url)}" target="_blank" rel="noopener noreferrer">独立专业评价出处 ↗</a>
+            </div>
+            ${DATA.bundled_notice ? '<div class="notice-box">本页面包含压缩展示副本以便好友顺畅欣赏，仅供私下学习交流，请勿二次传播或用于商业用途。</div>' : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">CURATED WITH 光册 · LIGHTBOOK 2.0</span>
+              <button class="chip-btn" id="btn-back-start">回到导览序幕</button>
+            </div>
+          </article>
+        </section>
+      `);
+
+      track.innerHTML = stops.join('');
+      document.getElementById('btn-enter-featured')?.addEventListener('click', () => goStop(DATA.featured_index + 1));
+      document.getElementById('btn-enter-first')?.addEventListener('click', () => goStop(1));
+      document.getElementById('btn-back-start')?.addEventListener('click', () => goStop(0));
+      track.querySelectorAll('.art-frame').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const img = fig.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          const plate = fig.dataset.plate || '';
+          const title = fig.dataset.title || '';
+          document.getElementById('lightbox-meta').textContent = `${plate} · ${DATA.author}`;
+          document.getElementById('lightbox-sig').textContent = `${plate}  —  ${title}`;
+          lightbox.classList.add('open');
+        });
+      });
+      renderContactGrid();
+      updateStatus(0);
+    }
+
+    function renderContactGrid() {
+      const grid = document.getElementById('contact-grid');
+      grid.innerHTML = DATA.works.map((w, idx) => `
+        <div class="contact-item ${currentStop === idx + 1 ? 'active' : ''}" data-go="${idx + 1}">
+          <div class="contact-thumb"><img loading="lazy" src="${esc(w.img_src)}" alt="" referrerpolicy="no-referrer" /></div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--gold);">PLATE ${String(w.index).padStart(2, '0')}${w.is_featured ? ' ★' : ''}</div>
+          <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(w.title)}</div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.contact-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.getElementById('contact-drawer').classList.remove('open');
+          goStop(Number(el.dataset.go));
+        });
+      });
+    }
+
+    function goStop(idx) {
+      const clamped = Math.max(0, Math.min(totalStops - 1, idx));
+      const target = track.querySelector(`[data-stop="${clamped}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      updateStatus(clamped);
+    }
+
+    function updateStatus(idx) {
+      currentStop = idx;
+      const pct = totalStops > 1 ? (idx / (totalStops - 1)) * 100 : 0;
+      progressFill.style.width = pct.toFixed(1) + '%';
+      if (idx === 0) statusLabel.textContent = '导览序幕';
+      else if (idx === totalStops - 1) statusLabel.textContent = '展览尾声';
+      else statusLabel.textContent = `PLATE ${String(idx).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}`;
+      document.querySelectorAll('.contact-item').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.go) === idx);
+      });
+    }
+
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        updateStatus(Math.max(0, Math.min(totalStops - 1, idx)));
+      }, 60);
+    }, { passive: true });
+
+    // Desktop mouse wheel -> smooth horizontal gallery walk
+    track.addEventListener('wheel', (ev) => {
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        track.scrollBy({ left: ev.deltaY * 1.6, behavior: 'auto' });
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (ev) => {
+      if (lightbox.classList.contains('open')) {
+        if (ev.key === 'Escape') lightbox.classList.remove('open');
+        return;
+      }
+      if (ev.key === 'ArrowRight') goStop(currentStop + 1);
+      else if (ev.key === 'ArrowLeft') goStop(currentStop - 1);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => goStop(currentStop - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goStop(currentStop + 1));
+    document.getElementById('btn-theme').addEventListener('click', (ev) => {
+      const isWhite = document.body.classList.toggle('theme-white');
+      ev.currentTarget.textContent = isWhite ? '暗房' : '白墙';
+    });
+    document.getElementById('btn-lang').addEventListener('click', (ev) => {
+      showOriginal = !showOriginal;
+      ev.currentTarget.textContent = showOriginal ? '中文' : '原文';
+      DATA.works.forEach((w, idx) => {
+        const p = document.querySelector(`[data-plate-cap="${idx}"]`);
+        if (p) p.textContent = showOriginal ? (w.caption || w.caption_zh || '原站未附单张图注') : (w.caption_zh || w.caption || '原站未附单张图注');
+      });
+    });
+    document.getElementById('btn-contact').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.add('open');
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.remove('open');
+    });
+    document.getElementById('btn-lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('btn-lb-frame').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const frameless = lightbox.classList.toggle('frameless');
+      ev.currentTarget.textContent = frameless ? '画廊装裱：关' : '画廊装裱：开';
+    });
+    document.getElementById('lightbox-stage').addEventListener('click', () => lightbox.classList.remove('open'));
+
+    renderWall();
+  </script>
+</body>
+</html>
