@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Hong Hao · My Things（Prix Pictet 第五届《Consumption》入围 10 幅完整展选） — 光册画廊漫步</title>
+  <meta name="description" content="这幅《我的东西 No. 1》（2001）不经相机镜头，而是将全年日常物件逐一放上平板扫描仪，再密集拼排于漆黑虚空之上。初看宛如繁密多彩的抽象织毯：右上角明黄橡胶手套与银色扳手、中央铝制餐盒、左上方粉色百元纸币与老式手机迅速锚定视线；细读则顿生亲密而微刺的日常感——「中华人民共和国" />
+  <meta property="og:title" content="Hong Hao · My Things（Prix Pictet 第五届《Consumption》入围 10 幅完整展选） — 光册画廊漫步" />
+  <meta property="og:description" content="这幅《我的东西 No. 1》（2001）不经相机镜头，而是将全年日常物件逐一放上平板扫描仪，再密集拼排于漆黑虚空之上。初看宛如繁密多彩的抽象织毯：右上角明黄橡胶手套与银色扳手、中央铝制餐盒、左上方粉色百元纸币与老式手机迅速锚定视线；细读则顿生亲密而微刺的日常感——「中华人民共和国" />
+  
+  <style>
+    :root {
+      --wall: #0f1012;
+      --plaster: #17191d;
+      --plinth: #1f2228;
+      --ink: #f0ece2;
+      --muted: #9a9b98;
+      --gold: #cbb791;
+      --gold-soft: rgba(203, 183, 145, 0.2);
+      --border: rgba(240, 236, 226, 0.11);
+      --paper: #f6f2e8;
+      --paper-edge: #dfd8ca;
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(226, 206, 168, 0.16), rgba(15, 16, 18, 0) 76%);
+      --frame-shadow: 0 28px 66px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    body.theme-white {
+      --wall: #f3f0ea;
+      --plaster: #faf8f4;
+      --plinth: #ebe6dc;
+      --ink: #1b1c1e;
+      --muted: #6c6a64;
+      --gold: #8c6f43;
+      --gold-soft: rgba(140, 111, 67, 0.14);
+      --border: rgba(27, 28, 30, 0.11);
+      --spotlight: radial-gradient(ellipse 68% 54% at 50% 0%, rgba(255, 251, 240, 0.8), rgba(243, 240, 234, 0) 76%);
+      --frame-shadow: 0 22px 46px rgba(27, 28, 30, 0.16), 0 4px 12px rgba(27, 28, 30, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--wall); color: var(--ink); font-family: var(--sans);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .app {
+      display: flex; flex-direction: column; height: 100dvh; width: 100%; max-width: 100vw; overflow: hidden;
+      background-image: var(--spotlight);
+    }
+
+    /* Top Gallery Bar */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 86%, transparent);
+      backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .brand-title {
+      font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chip-btn {
+      background: var(--plinth); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .chip-btn:hover, .chip-btn.active { border-color: var(--gold); color: var(--gold); }
+
+    /* Continuous Horizontal Gallery Wall */
+    .wall-track {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: stretch;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .wall-track::-webkit-scrollbar { display: none; }
+
+    .wall-stop {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      scroll-snap-align: center; scroll-snap-stop: always;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 64% 48% at 50% 4%, rgba(226, 206, 168, 0.13), transparent 72%);
+    }
+
+    /* Entrance Curatorial Wall */
+    .intro-card {
+      max-width: 720px; width: 100%;
+      background: color-mix(in srgb, var(--plaster) 92%, transparent);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--frame-shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      max-height: 100%; overflow-y: auto;
+    }
+    .kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .intro-author {
+      font-family: var(--serif); font-size: clamp(26px, 5vw, 42px);
+      margin: 0; line-height: 1.2; font-weight: 600;
+    }
+    .intro-series {
+      font-family: var(--serif); font-size: clamp(16px, 2.6vw, 21px);
+      color: var(--muted); margin: 0;
+    }
+    .dim-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dim-pill {
+      font-size: 11.5px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--gold-soft); color: var(--gold); background: var(--gold-soft);
+    }
+    .intro-note {
+      font-size: 15px; line-height: 1.85; color: var(--ink);
+      border-left: 2px solid var(--gold); padding-left: 14px; margin: 4px 0;
+    }
+    .intro-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .primary-btn {
+      background: var(--gold); color: #141311; border: none;
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    body.theme-white .primary-btn { color: #fbfaf6; }
+
+    /* Artwork Wall Stop */
+    .plate-stage {
+      width: 100%; max-width: 1220px; height: 100%; min-width: 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+      gap: 28px; align-items: center; overflow: hidden;
+    }
+    .frame-col {
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-frame {
+      position: relative;
+      margin: 0;
+      background: linear-gradient(145deg, #212328 0%, #131417 100%);
+      padding: clamp(7px, 1vw, 12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--frame-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+      max-width: 100%; max-height: 100%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-frame:hover { transform: translateY(-2px); }
+    .art-mat {
+      background: var(--paper);
+      padding: clamp(14px, 2.2vw, 26px) clamp(14px, 2.2vw, 26px) clamp(18px, 2.8vw, 34px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-bevel {
+      /* Real 4-sided 45-degree mitered passe-partout bevel cut */
+      border-style: solid;
+      border-width: clamp(4px, 0.55vw, 6px);
+      border-top-color: #cbc2b1;
+      border-left-color: #d7cfc0;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(140, 130, 114, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      background: #141518;
+      max-width: 100%; max-height: 100%;
+    }
+    .art-frame img {
+      display: block; max-width: min(72vw, 720px); max-height: calc(100dvh - 210px);
+      width: auto; height: auto; object-fit: contain; background: #191b1f;
+    }
+    .img-fallback {
+      padding: 32px 24px; text-align: center; color: #5b5850; font-size: 13px; line-height: 1.7;
+      min-width: 240px;
+    }
+
+    /* Museum Wall Placard */
+    .placard {
+      width: 100%; min-width: 0;
+      background: color-mix(in srgb, var(--plaster) 90%, transparent);
+      border: 1px solid var(--border); border-left: 2px solid var(--gold);
+      border-radius: 6px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: calc(100dvh - 160px); overflow-y: auto;
+    }
+    .plate-no { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+    .plate-title { font-family: var(--serif); font-size: 18px; line-height: 1.4; margin: 0; font-weight: 600; }
+    .plate-caption { font-size: 13.5px; line-height: 1.75; color: var(--muted); margin: 0; }
+    .plate-meta {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .featured-badge {
+      display: inline-block; font-size: 10.5px; color: var(--gold);
+      border: 1px solid var(--gold); padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+    }
+
+    /* Colophon End Wall */
+    .end-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .end-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--plinth); color: var(--ink);
+    }
+    .end-link:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .notice-box {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      padding: 10px 12px; border-radius: 6px; background: var(--plinth); border: 1px solid var(--border);
+    }
+
+    /* Bottom Gallery Progress & Controls */
+    .bottombar {
+      flex: 0 0 auto;
+      padding: 8px 18px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--wall) 90%, transparent);
+      display: flex; flex-direction: column; gap: 7px; z-index: 20;
+    }
+    .progress-rail {
+      width: 100%; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--gold);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bottom-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .nav-arrows { display: flex; gap: 8px; }
+
+    /* Contact Wall Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 60;
+      background: color-mix(in srgb, var(--wall) 95%, transparent);
+      backdrop-filter: blur(14px);
+      display: none; flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    }
+    .drawer.open { display: flex; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .contact-grid {
+      flex: 1; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
+      align-content: start;
+    }
+    .contact-item {
+      background: var(--plaster); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    }
+    .contact-item.active { border-color: var(--gold); }
+    .contact-thumb {
+      aspect-ratio: 4/3; background: var(--plinth); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .contact-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Fullscreen Framed Museum Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 80;
+      background:
+        radial-gradient(ellipse 66% 52% at 50% 0%, rgba(226, 206, 168, 0.18), rgba(11, 12, 14, 0) 72%),
+        rgba(10, 11, 13, 0.97);
+      display: none; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid rgba(240, 236, 226, 0.1);
+      color: #f0ece2;
+    }
+    .lightbox-stage {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(14px, 3vw, 34px);
+      cursor: zoom-out;
+    }
+    .lb-frame {
+      background: linear-gradient(145deg, #24262c 0%, #121316 100%);
+      padding: clamp(9px, 1.2vw, 14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 34px 88px rgba(0, 0, 0, 0.8), 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lb-mat {
+      background: #f6f2e8;
+      padding: clamp(16px, 2.4vw, 28px) clamp(16px, 2.6vw, 30px) clamp(20px, 2.8vw, 32px);
+      box-shadow: inset 0 0 0 1px rgba(176, 166, 148, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .lb-bevel {
+      border-style: solid;
+      border-width: clamp(5px, 0.7vw, 8px);
+      border-top-color: #c8beac;
+      border-left-color: #d6cebe;
+      border-right-color: #faf7f0;
+      border-bottom-color: #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(140, 130, 114, 0.25);
+      background: #141518;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-bevel img {
+      display: block;
+      max-width: min(80vw, 1060px);
+      max-height: calc(100dvh - 275px);
+      width: auto; height: auto; object-fit: contain;
+    }
+    .lb-plate-sig {
+      margin-top: clamp(10px, 1.5vw, 16px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: #6b655c; text-align: center;
+      max-width: 78vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox.frameless .lb-frame,
+    .lightbox.frameless .lb-mat,
+    .lightbox.frameless .lb-bevel {
+      background: transparent; padding: 0; border: 0; box-shadow: none;
+    }
+    .lightbox.frameless .lb-plate-sig { display: none; }
+    .lightbox.frameless .lb-bevel img { max-width: 96vw; max-height: calc(100dvh - 96px); }
+
+    /* Mobile Responsive Stack */
+    @media (max-width: 820px) {
+      .topbar { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; gap: 6px; }
+      .brand-title { font-size: 14.5px; }
+      .chip-btn { padding: 5px 9px; font-size: 11.5px; }
+      .bottombar { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .hint-text { display: none; }
+      .wall-stop { padding: 12px 16px; }
+      .intro-card { padding: 18px 16px; gap: 10px; }
+      .intro-note { font-size: 14px; line-height: 1.75; }
+      .plate-stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+      .art-frame { margin: 0; padding: 6px; max-width: 100%; }
+      .art-mat { padding: 10px 10px 14px; max-width: 100%; }
+      .art-bevel { border-width: 4px; max-width: 100%; }
+      .art-frame img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 340px); }
+      .lb-frame { padding: 7px; max-width: 100%; }
+      .lb-mat { padding: 12px 12px 16px; max-width: 100%; }
+      .lb-bevel { border-width: 5px; max-width: 100%; }
+      .lb-bevel img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 230px); }
+      .placard { padding: 12px 14px; max-height: 165px; gap: 6px; width: 100%; }
+      .plate-title { font-size: 15px; }
+      .plate-caption { font-size: 12.5px; line-height: 1.6; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-col">
+        <div class="brand-title">光册 · Hong Hao</div>
+        <div class="brand-sub">2026-12-29 · My Things（Prix Pictet 第五届《Consumption》入围 10 幅完整展选）</div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="btn-lang">原文</button>
+        <button class="chip-btn" id="btn-theme">白墙</button>
+        <button class="chip-btn" id="btn-contact">全景墙</button>
+      </div>
+    </header>
+
+    <main class="wall-track" id="wall-track" aria-label="画廊漫步展墙"></main>
+
+    <footer class="bottombar">
+      <div class="progress-rail"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="bottom-row">
+        <span id="status-label" style="font-family:var(--mono);">导览序幕</span>
+        <span class="hint-text">左右滑动或滚轮漫步展墙 · 点击画作细看</span>
+        <div class="nav-arrows">
+          <button class="chip-btn" id="btn-prev">← 上一步</button>
+          <button class="chip-btn" id="btn-next">下一步 →</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer" id="contact-drawer">
+    <div class="drawer-head">
+      <strong style="font-family:var(--serif);font-size:18px;">全景展墙 · My Things（Prix Pictet 第五届《Consumption》入围 10 幅完整展选）（10 幅）</strong>
+      <button class="chip-btn" id="btn-close-drawer">返回漫步</button>
+    </div>
+    <div class="contact-grid" id="contact-grid"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <span id="lightbox-meta" style="font-family:var(--mono);font-size:12px;color:#cbb791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="chip-btn" id="btn-lb-frame" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">画廊装裱：开</button>
+        <button class="chip-btn" id="btn-lb-close" style="background:rgba(255,255,255,0.08);color:#f0ece2;border-color:rgba(240,236,226,0.2);">返回展墙</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lb-frame">
+        <div class="lb-mat">
+          <div class="lb-bevel">
+            <img id="lightbox-img" alt="" />
+          </div>
+          <div class="lb-plate-sig" id="lightbox-sig"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"date": "2026-12-29", "author": "Hong Hao", "series_name": "My Things（Prix Pictet 第五届《Consumption》入围 10 幅完整展选）", "topic": "中国当代观念摄影与无相机物证档案 / 平板扫描仪、消费主义图谱与视觉簿记", "reason_zh": "这幅《我的东西 No. 1》（2001）不经相机镜头，而是将全年日常物件逐一放上平板扫描仪，再密集拼排于漆黑虚空之上。初看宛如繁密多彩的抽象织毯：右上角明黄橡胶手套与银色扳手、中央铝制餐盒、左上方粉色百元纸币与老式手机迅速锚定视线；细读则顿生亲密而微刺的日常感——「中华人民共和国护照」、深红「居民户口簿」、家庭快照、药品泡罩、光明牛奶盒、大蒜与鸡蛋、万宝路烟盒与螺钉并置在同一无透视的光学平面上。国家身份凭证、身体维生食物与消费废料被彻底等平，既能独立读出 2001 年北京个体生活的物质切片，又是理解整组 10 幅如何从混沌堆积走向书脊档案、圆形漩涡与反面器物的最佳入口。", "series_description_zh": "【作者定位与艺术史坐标】\n洪浩（Hong Hao，1965 年生于北京，常驻北京）1989 年毕业于中央美术学院版画系，是中国第二代现当代观念摄影与跨媒介档案实践的代表人物。2007 与 2010 年纽约大都会艺术博物馆、2011 年德国 ZKM 新艺术博物馆等国际机构曾先后展出其创作；据伦敦 V&A 博物馆（藏《My Things No. 1》，馆藏号 FE.10-2016）、香港 M+ 博物馆（M+ 希克藏品共藏 13 件洪浩作品）、墨尔本维多利亚国立美术馆（NGV 藏《My things no. 2》等）及沃尔特收藏馆（Walther Collection）档案，他的工作跨越版画、摄影、扫描拼贴与装置。在「从决定性瞬间到当代影像」的脉络中，洪浩接续 1990 年代《藏经》对地图与权威文本的版画解构，于 2001 年放弃相机取景器与暗房抓拍，将日常办公设备平板扫描仪转化为「无相机、零距离」的物证采样器，使中国当代摄影从街头人文凝视转向对消费社会物质残余与数字档案机制的媒介反思。\n\n【本次收录作品/画册/展览背景】\n本次完整收录第五届 Prix Pictet（皮克泰奖，聚焦「Consumption / 消费」主题）官方入围展选页面公开呈献的全部 10 幅《我的东西（My Things）》（页面标注创作横跨 2001–2009 年；洪浩自述整个计划自 2001 年持续十二年，呼应中国传统十二年一轮回的命运周期）。该届十一位入围者由英国气候变化特别代表 Sir David King 任主席、森美术馆馆长南条史生、惠特尼美术馆摄影策展人 Elisabeth Sussman 与 V&A 摄影主管等组成独立评审团遴选，2013 年 11 月 13 日于巴黎市立现代美术馆揭晓入围名单，2014 年 5 月 21 日至 6 月 14 日在伦敦维多利亚与阿尔伯特博物馆（V&A）首展并巡展布鲁塞尔、都柏林、迪拜、贝鲁特与东京。原展作品多为 120×210 cm 至 170×306 cm 的大幅彩色摄影印相；据 V&A 对《My Things No. 1》的物理著录，其装裱采用彩色摄影印相贴合铝背板。\n\n【核心创作理念与视觉语言】\n洪浩在 Prix Pictet 官网自述中写道，他日复一日将经手消耗与丢弃的物品逐件放进扫描仪，存为电脑分类文件夹再拼合为「视觉日记（visual diary）」，这项如「瑜伽士日常功课」般的劳作既确立了人与物的亲密证据感，也借个人清单质询「消费与发展的逻辑」；在 2013 年佩斯北京画册笔记（V&A 档案引录）中，他进一步指出「扫描通过压平第三维度，体现了不带预设判断的冷静观察与平实证词」。形式上，全组从 2001 年《No. 1》有机混排的都市生活切片，推进至 5000 件垃圾聚流（《No. 5》）、书脊肖像（《No. 7》）、票据账本（《04-05A》《Book-Keeping》）、圆形器皿漩涡（《About Circle No. 4》）以及将家电与碗盘全部反扣扫描、剥离品牌色彩的《Bottom No. 4》。独立艺评人亦保留了敏锐的批判张力：Nicolas Epstein（2014-06-08，《Photomonitor》）指出洪浩在漆黑底面上赋予每件物品独立分量的同时，大奖最终由 Michael Schmidt 克制留白的《Lebensmittel》胜出；Ellyn Kail（2015-06-08，《Feature Shoot》）点明这些画面「固然极具审美愉悦感，却暗含焦虑——既有秩序又狂躁、既催眠又令人晕眩」，而洪浩自承对物件并无情感依恋，仅以临床式冷静自我审视；策展人 Emma O'Neill（2015）则观察到《My Things》艳丽的「摄影马赛克」表面之后，作者在《Reflection》系列进一步覆涂物件背面以完成「去物质化」。\n\n【今日观看与创作启发】\n1. 「去透视」的等平练习：用手机或相机在均匀漫射光下垂直俯拍本周桌面、口袋或一周消费票据（关闭广角畸变与情绪滤镜），把贵重物与废料放在同一平面上对照，体会放弃景深与高光特写后，物件清单本身产生的冷峻社会学张力。\n2. 从「堆积」走向「分类法」：观察洪浩如何在《No. 1》的混沌混排之外，又分出《No. 7》书脊、《About Circle》圆形与《Bottom》反面——整理个人半年旧片时，尝试按几何形状、颜色或物件背面（而非拍摄日期与事件）重新编排组图，往往能激活全新的视觉秩序。", "homepage": "https://www.walthercollection.com/en/collection/artists/hong-hao", "series_url": "https://prix.pictet.com/cycles/consumption/hong-hao", "evidence_url": "https://photomonitor.co.uk/exhibition/prix-pictet-consumption-2/", "series_count": 10, "featured_index": 1, "dimension_names": ["色彩与媒介语言", "瞬间与情绪张力", "系列叙事与编排"], "bundled_notice": true, "works": [{"index": 1, "title": "Tian-B, 2008", "caption": "Tian-B, 2008.", "caption_zh": "《Tian-B》，2008 年（原档名标注尺寸 170×280 cm）。出自洪浩《我的东西（My Things）》系列，Prix Pictet 第五届「Consumption」入围展选。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/Tian-B%20170x280cm2008?qlt=80&ts=1704706156246&fit=constrain&wid=1200&dpr=off", "img_src": "./images/01.jpg", "width": 1200, "height": 729, "is_featured": false}, {"index": 2, "title": "My Things No. 1, 2001", "caption": "My Things No. 1, 2001.", "caption_zh": "《我的东西 No. 1》（My Things No. 1），2001 年（120×210 cm；同版作品入藏伦敦 V&A 博物馆 FE.10-2016 与香港 M+ 希克藏品）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/MY%20THINGS%20NO.1(120X210CM)%202001?qlt=80&ts=1704706161809&fit=constrain&wid=1200&dpr=off", "img_src": "./images/02.jpg", "width": 1200, "height": 686, "is_featured": true}, {"index": 3, "title": "My Things No. 7, 2004", "caption": "My Things No. 7, 2004.", "caption_zh": "《我的东西 No. 7》（My Things No. 7），2004 年（120×210 cm）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/My%20Things%20No.7%20120X210cm%202004?qlt=80&ts=1704706166681&fit=constrain&wid=1200&dpr=off", "img_src": "./images/03.jpg", "width": 1200, "height": 686, "is_featured": false}, {"index": 4, "title": "My Things No.5, 2001", "caption": "My Things No.5, 2001.", "caption_zh": "《我的东西 No. 5》（My Things No. 5），原展页题注作 2001 年（原档名另注 120×210 cm、2002 年；同作在 MoMA/Getty 题为《My Things No. 5 – 5000 Pieces of Rubbish in 2002》）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/MY%20%20Things%20No.5%20120x210cm%202002?qlt=80&ts=1704706171844&fit=constrain&wid=1200&dpr=off", "img_src": "./images/04.jpg", "width": 1200, "height": 686, "is_featured": false}, {"index": 5, "title": "Book – Keeping of 2007 B", "caption": "Book – Keeping of 2007 B.", "caption_zh": "《2007 簿记》（原展页文字标作 Book – Keeping of 2007 B，原图片档名实为 Book- Keeping of 07 A 170x306cm 2008）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/Book-%20Keeping%20of%2007%20A%20170x306cm%202008?qlt=80&ts=1704706177665&fit=constrain&wid=1200&dpr=off", "img_src": "./images/05.jpg", "width": 1200, "height": 667, "is_featured": false}, {"index": 6, "title": "My Things 04-05A, 2007", "caption": "My Things 04-05A, 2007.", "caption_zh": "《我的东西 04-05A》（My Things 04-05A），原展页作 2007 年（原档名另注 165×270 cm、2006 年）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/MyThings-Book-keeping%20of%202004-05A%20165x270%20cm%202006?qlt=80&ts=1704706182548&fit=constrain&wid=1200&dpr=off", "img_src": "./images/06.jpg", "width": 1200, "height": 733, "is_featured": false}, {"index": 7, "title": "Red Re-Production, 2007", "caption": "Red Re-Production, 2007.", "caption_zh": "《红色再生产》（Red Re-Production），原展页作 2007 年（原档名另注 A 版 170×290 cm、2006 年）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/Red%20Re-production%20A(170x290cm)2006?qlt=80&ts=1704706187888&fit=constrain&wid=1200&dpr=off", "img_src": "./images/07.jpg", "width": 1200, "height": 704, "is_featured": false}, {"index": 8, "title": "Book - Keeping of 2007 B", "caption": "Book - Keeping of 2007 B.", "caption_zh": "《2006 B 簿记》（原展页文字标作 Book - Keeping of 2007 B，原图片档名实为 MyThings-Book-Keeping of 06B 170x290 cm2007）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/MyThings-Book-Keeping%20of%2006B%20170x290%20cm2007?qlt=80&ts=1704706193852&fit=constrain&wid=1200&dpr=off", "img_src": "./images/08.jpg", "width": 1200, "height": 667, "is_featured": false}, {"index": 9, "title": "About Circle No. 4, 2001", "caption": "About Circle No. 4, 2001.", "caption_zh": "《关于圆 No. 4》（About Circle No. 4），原展页作 2001 年（原档名另注 170×300 cm、2008 年）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/Abut%20Circle%20No.4%20170x300cm%202008?qlt=80&ts=1704706199044&fit=constrain&wid=1200&dpr=off", "img_src": "./images/09.jpg", "width": 1200, "height": 680, "is_featured": false}, {"index": 10, "title": "Bottom No. 4, 2004", "caption": "Bottom No. 4, 2004.", "caption_zh": "《底 No. 4》（Bottom No. 4），原展页作 2004 年（原档名另注 170×290 cm、2009 年）。", "source": "https://prix.pictet.com/cycles/consumption/hong-hao", "remote_url": "https://s7g10.scene7.com/is/image/pictet/Bottm%20No.4%20170x290cm%202009?qlt=80&ts=1704706204548&fit=constrain&wid=1200&dpr=off", "img_src": "./images/10.jpg", "width": 1200, "height": 704, "is_featured": false}]};
+    let showOriginal = false;
+    let currentStop = 0;
+    const totalStops = DATA.works.length + 2; // 0: intro, 1..N: works, N+1: colophon
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const track = document.getElementById('wall-track');
+    const progressFill = document.getElementById('progress-fill');
+    const statusLabel = document.getElementById('status-label');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function renderWall() {
+      const stops = [];
+      // 0. Curatorial Intro Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="0">
+          <article class="intro-card">
+            <div class="kicker">LIGHTBOOK GALLERY WALK · ${esc(DATA.date)} · ${esc(DATA.topic)}</div>
+            <h1 class="intro-author">${esc(DATA.author)}</h1>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            ${DATA.dimension_names.length ? `<div class="dim-row">${DATA.dimension_names.map((d) => `<span class="dim-pill">${esc(d)}</span>`).join('')}</div>` : ''}
+            <div class="intro-note">${esc(DATA.reason_zh)}</div>
+            ${DATA.series_description_zh ? `<div style="font-size:13.5px;color:var(--muted);line-height:1.78;margin:0;white-space:pre-line;">${esc(DATA.series_description_zh)}</div>` : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">本展厅共收录 ${DATA.series_count} 幅作品 · 原画幅装裱</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary-btn" id="btn-enter-featured">直达今日推荐（第 ${DATA.featured_index + 1} 幅）→</button>
+                <button class="chip-btn" id="btn-enter-first">从第 1 幅漫步</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      `);
+
+      // 1..N. Artwork Plates
+      DATA.works.forEach((w, idx) => {
+        const stopIdx = idx + 1;
+        const cap = showOriginal ? (w.caption || w.caption_zh || '') : (w.caption_zh || w.caption || '');
+        const dimTxt = (w.width && w.height) ? `${w.width} × ${w.height}` : '';
+        stops.push(`
+          <section class="wall-stop" data-stop="${stopIdx}">
+            <div class="plate-stage">
+              <div class="frame-col">
+                <figure class="art-frame" data-zoom="${esc(w.img_src)}" data-plate="PLATE ${String(w.index).padStart(2, '0')}" data-title="${esc(w.title)}">
+                  <div class="art-mat">
+                    <div class="art-bevel">
+                      <img loading="${idx <= DATA.featured_index + 2 ? 'eager' : 'lazy'}"
+                           src="${esc(w.img_src)}"
+                           alt="${esc(w.title)}"
+                           referrerpolicy="no-referrer"
+                           onerror="this.parentElement.innerHTML='<div class=img-fallback>原站图片暂无法直连加载<br><a href=\'${esc(w.source)}\' target=_blank rel=noopener>前往原站查看此作品 ↗</a></div>'" />
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <aside class="placard">
+                <div class="plate-no">PLATE ${String(w.index).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}${w.is_featured ? '<span class="featured-badge">今日推荐</span>' : ''}</div>
+                <h2 class="plate-title">${esc(w.title)}</h2>
+                ${cap ? `<p class="plate-caption" data-plate-cap="${idx}">${esc(cap)}</p>` : `<p class="plate-caption">原站未附单张图注</p>`}
+                <div class="plate-meta">
+                  ${dimTxt ? `<span>${esc(dimTxt)}</span>` : ''}
+                  <a href="${esc(w.source)}" target="_blank" rel="noopener noreferrer">原站出处 ↗</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+        `);
+      });
+
+      // N+1. Colophon End Wall
+      stops.push(`
+        <section class="wall-stop" data-stop="${totalStops - 1}">
+          <article class="intro-card">
+            <div class="kicker">EXHIBITION COLOPHON · 展览尾声</div>
+            <h2 class="intro-author" style="font-size:clamp(22px,4vw,32px);">${esc(DATA.author)}</h2>
+            <p class="intro-series">《${esc(DATA.series_name)}》</p>
+            <p style="font-size:14px;line-height:1.8;color:var(--muted);margin:0;">感谢漫步本次展厅。所有摄影作品版权均归原作者及相关机构所有，欢迎前往原始出处继续探索摄影师更多系列。</p>
+            <div class="end-links">
+              <a class="end-link" href="${esc(DATA.series_url)}" target="_blank" rel="noopener noreferrer">系列原网页 ↗</a>
+              <a class="end-link" href="${esc(DATA.homepage)}" target="_blank" rel="noopener noreferrer">摄影师主页 ↗</a>
+              <a class="end-link" href="${esc(DATA.evidence_url)}" target="_blank" rel="noopener noreferrer">独立专业评价出处 ↗</a>
+            </div>
+            ${DATA.bundled_notice ? '<div class="notice-box">本页面包含压缩展示副本以便好友顺畅欣赏，仅供私下学习交流，请勿二次传播或用于商业用途。</div>' : ''}
+            <div class="intro-foot">
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">CURATED WITH 光册 · LIGHTBOOK 2.0</span>
+              <button class="chip-btn" id="btn-back-start">回到导览序幕</button>
+            </div>
+          </article>
+        </section>
+      `);
+
+      track.innerHTML = stops.join('');
+      document.getElementById('btn-enter-featured')?.addEventListener('click', () => goStop(DATA.featured_index + 1));
+      document.getElementById('btn-enter-first')?.addEventListener('click', () => goStop(1));
+      document.getElementById('btn-back-start')?.addEventListener('click', () => goStop(0));
+      track.querySelectorAll('.art-frame').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const img = fig.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          const plate = fig.dataset.plate || '';
+          const title = fig.dataset.title || '';
+          document.getElementById('lightbox-meta').textContent = `${plate} · ${DATA.author}`;
+          document.getElementById('lightbox-sig').textContent = `${plate}  —  ${title}`;
+          lightbox.classList.add('open');
+        });
+      });
+      renderContactGrid();
+      updateStatus(0);
+    }
+
+    function renderContactGrid() {
+      const grid = document.getElementById('contact-grid');
+      grid.innerHTML = DATA.works.map((w, idx) => `
+        <div class="contact-item ${currentStop === idx + 1 ? 'active' : ''}" data-go="${idx + 1}">
+          <div class="contact-thumb"><img loading="lazy" src="${esc(w.img_src)}" alt="" referrerpolicy="no-referrer" /></div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--gold);">PLATE ${String(w.index).padStart(2, '0')}${w.is_featured ? ' ★' : ''}</div>
+          <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(w.title)}</div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.contact-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.getElementById('contact-drawer').classList.remove('open');
+          goStop(Number(el.dataset.go));
+        });
+      });
+    }
+
+    function goStop(idx) {
+      const clamped = Math.max(0, Math.min(totalStops - 1, idx));
+      const target = track.querySelector(`[data-stop="${clamped}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      updateStatus(clamped);
+    }
+
+    function updateStatus(idx) {
+      currentStop = idx;
+      const pct = totalStops > 1 ? (idx / (totalStops - 1)) * 100 : 0;
+      progressFill.style.width = pct.toFixed(1) + '%';
+      if (idx === 0) statusLabel.textContent = '导览序幕';
+      else if (idx === totalStops - 1) statusLabel.textContent = '展览尾声';
+      else statusLabel.textContent = `PLATE ${String(idx).padStart(2, '0')} / ${String(DATA.series_count).padStart(2, '0')}`;
+      document.querySelectorAll('.contact-item').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.go) === idx);
+      });
+    }
+
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        updateStatus(Math.max(0, Math.min(totalStops - 1, idx)));
+      }, 60);
+    }, { passive: true });
+
+    // Desktop mouse wheel -> smooth horizontal gallery walk
+    track.addEventListener('wheel', (ev) => {
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        track.scrollBy({ left: ev.deltaY * 1.6, behavior: 'auto' });
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (ev) => {
+      if (lightbox.classList.contains('open')) {
+        if (ev.key === 'Escape') lightbox.classList.remove('open');
+        return;
+      }
+      if (ev.key === 'ArrowRight') goStop(currentStop + 1);
+      else if (ev.key === 'ArrowLeft') goStop(currentStop - 1);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => goStop(currentStop - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goStop(currentStop + 1));
+    document.getElementById('btn-theme').addEventListener('click', (ev) => {
+      const isWhite = document.body.classList.toggle('theme-white');
+      ev.currentTarget.textContent = isWhite ? '暗房' : '白墙';
+    });
+    document.getElementById('btn-lang').addEventListener('click', (ev) => {
+      showOriginal = !showOriginal;
+      ev.currentTarget.textContent = showOriginal ? '中文' : '原文';
+      DATA.works.forEach((w, idx) => {
+        const p = document.querySelector(`[data-plate-cap="${idx}"]`);
+        if (p) p.textContent = showOriginal ? (w.caption || w.caption_zh || '原站未附单张图注') : (w.caption_zh || w.caption || '原站未附单张图注');
+      });
+    });
+    document.getElementById('btn-contact').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.add('open');
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => {
+      document.getElementById('contact-drawer').classList.remove('open');
+    });
+    document.getElementById('btn-lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('btn-lb-frame').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const frameless = lightbox.classList.toggle('frameless');
+      ev.currentTarget.textContent = frameless ? '画廊装裱：关' : '画廊装裱：开';
+    });
+    document.getElementById('lightbox-stage').addEventListener('click', () => lightbox.classList.remove('open'));
+
+    renderWall();
+  </script>
+</body>
+</html>
